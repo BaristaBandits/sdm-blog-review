@@ -72,6 +72,14 @@
     }
   }
   function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { save(); render(); }, 400); }
+  // A review of the previous version of the post keeps its comments, and its edits to text that has not changed since.
+  function upgrade(d) {
+    var prev = window.RVW_PREVIOUS;
+    if (!d || !prev || d.version !== prev.version) return d;
+    var html = {};
+    Object.keys(d.blocks || {}).forEach(function (id) { if (prev.map[id]) html[prev.map[id]] = d.blocks[id]; });
+    return { version: VERSION, blocks: html, comments: d.comments };
+  }
   function restore(data) {
     Object.keys(blocks).forEach(function (id) {
       var h = Object.prototype.hasOwnProperty.call(data.blocks || {}, id) ? sanitize(String(data.blocks[id])) : original[id];
@@ -235,7 +243,7 @@
     var f = file.files[0]; file.value = '';
     if (!f) return;
     f.text().then(function (t) {
-      var d = JSON.parse(t);
+      var d = upgrade(JSON.parse(t));
       if (d.version !== VERSION) throw new Error('it was made from a different version of the post');
       if ((comments.length || changedIds().length) && !confirm('Importing replaces the comments and edits in this browser. Continue?')) return;
       restore(d); save(); render(); showSide(true);
@@ -250,6 +258,7 @@
   function loadShared() {
     fetch('sdm-blog-review.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
+      d = upgrade(d);
       if (d.version !== VERSION) { status.textContent = 'The shared review was made from a different version of the post, so it is not shown.'; return; }
       shared = d;
       sharedBtn.hidden = false;
@@ -259,7 +268,9 @@
 
   // ---- start
   document.querySelectorAll('[data-rv]').forEach(function (n) { blocks[n.dataset.rv] = n; original[n.dataset.rv] = n.innerHTML; });
-  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) restore(saved); } catch (e) { /* unreadable or blocked storage: start fresh */ }
+  try { var saved = JSON.parse(localStorage.getItem(KEY));
+    if (!saved && window.RVW_PREVIOUS) saved = upgrade(JSON.parse(localStorage.getItem('sdm-blog-review:' + window.RVW_PREVIOUS.version)));
+    if (saved) restore(saved); } catch (e) { /* unreadable or blocked storage: start fresh */ }
   document.querySelectorAll('figure[id]').forEach(function (f) {
     var b = el('button', { type: 'button', text: 'Comment on figure', onclick: function () {
       var cap = f.querySelector('figcaption strong'), id = 'c' + Date.now().toString(36);

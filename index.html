@@ -4803,25 +4803,6 @@
             across rotations</text>
         </svg>
       </div>
-
-      <div class="mech-steps">
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="432601-432661"><span class="mech-step-n">1</span>Prompt &amp; logit readout</div>
-          <p data-rv="432681-432882">Present the evidence, question, and <em>K</em> lettered choices ending in <code>Answer:</code>, then
-            read
-            the LM head&rsquo;s next-token probabilities on <code>{A, B, …}</code>.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="432969-433026"><span class="mech-step-n">2</span>Cyclic option rotations</div>
-          <p data-rv="433046-433204">Run all <em>K</em> cyclic orderings of the options as parallel branches continuing from the same shared
-            evidence and question in one forward pass.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="433291-433343"><span class="mech-step-n">3</span>Taking the average</div>
-          <p data-rv="433363-433489">Map each branch’s log-probabilities back to the canonical options and average them to cancel
-            letter-position bias.</p>
-        </div>
-      </div>
     </div>
   </details>
 
@@ -4829,24 +4810,24 @@
     <div class="pr-bar">
       <div class="pr-tabs" role="group" aria-label="Benchmark"></div>
     </div>
-    <div class="rx-legend" data-rv="433722-434147">
+    <div class="rx-legend" data-rv="432702-433127">
       <span class="leg-sdm"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--brand)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="1" /></svg>SDM</span>
       <span><svg width="22" height="12"><line x1="1" y1="6" x2="21" y2="6" stroke="var(--accent)" stroke-width="2.1" /><circle cx="11" cy="6" r="3.2" fill="var(--accent)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="0.9" /></svg>AnyJev</span>
     </div>
     <div class="pr-panels"></div>
-    <figcaption class="rx-cap" data-rv="434219-434751"><strong>Figure 5. Accuracy–latency trade-off for <span class="sdm">SDM</span> vs. AnyJev.</strong> The blue curve sweeps the full-attention AnyJev baseline from 100% of documents dropped (left) to full context (right), while <span class="sdm">SDM</span> loads all document memory states from SSD. AnyJev is trained on the same adaptation data for Qwen3-4B, Gemma 4 E2B, and Gemma 4 E4B, and uses the stronger pretrained base checkpoint for Gemma 4 12B. All models were evaluated on one H100.<sup class="c"><a href="#fn5">e</a></sup></figcaption>
+    <figcaption class="rx-cap" data-rv="433199-433731"><strong>Figure 5. Accuracy–latency trade-off for <span class="sdm">SDM</span> vs. AnyJev.</strong> The blue curve sweeps the full-attention AnyJev baseline from 100% of documents dropped (left) to full context (right), while <span class="sdm">SDM</span> loads all document memory states from SSD. AnyJev is trained on the same adaptation data for Qwen3-4B, Gemma 4 E2B, and Gemma 4 E4B, and uses the stronger pretrained base checkpoint for Gemma 4 12B. All models were evaluated on one H100.<sup class="c"><a href="#fn5">e</a></sup></figcaption>
     <script type="application/json">{"benchmarks": ["Average (5 benchmarks)", "Financial reports (128K)", "Multi-doc QA (128K)", "HoVer", "EX-FEVER", "MultiHop-RAG"], "models": [{"name": "Gemma 4 E2B", "kvNote": "Hybrid KV cache (24\u00d7 smaller)", "sdmLabel": "Gemma 4 E2B SDM", "seqLabel": "Gemma 4 E2B Sequential", "data": {"Average (5 benchmarks)": {"sdm": {"acc": 66.74, "ms": 124.12}, "m1": [{"drop": 100, "acc": 49.59, "ms": 55.74}, {"drop": 95, "acc": 48.37, "ms": 261.2}, {"drop": 90, "acc": 49.53, "ms": 393.54}, {"drop": 80, "acc": 51.3, "ms": 535.98}, {"drop": 60, "acc": 57.01, "ms": 1091.02}, {"drop": 40, "acc": 63.43, "ms": 1729.77}, {"drop": 20, "acc": 65.57, "ms": 2721.77}, {"drop": 0, "acc": 70.04, "ms": 3591.23}], "sub": ""}, "Financial reports (128K)": {"sdm": {"acc": 48.25, "ms": 229.21}, "m1": [{"drop": 100, "acc": 24.48, "ms": 79.21}, {"drop": 95, "acc": 30.07, "ms": 940.8}, {"drop": 90, "acc": 37.06, "ms": 1418.79}, {"drop": 80, "acc": 37.06, "ms": 1719.7}, {"drop": 60, "acc": 40.56, "ms": 3536.5}, {"drop": 40, "acc": 48.25, "ms": 5536.15}, {"drop": 20, "acc": 52.45, "ms": 9193.5}, {"drop": 0, "acc": 51.75, "ms": 11941.59}], "sub": ""}, "Multi-doc QA (128K)": {"sdm": {"acc": 71.43, "ms": 135.96}, "m1": [{"drop": 100, "acc": 66.46, "ms": 60.32}, {"drop": 95, "acc": 62.11, "ms": 161.41}, {"drop": 90, "acc": 55.28, "ms": 273.64}, {"drop": 80, "acc": 57.76, "ms": 511.93}, {"drop": 60, "acc": 61.49, "ms": 1117.38}, {"drop": 40, "acc": 69.57, "ms": 1940.87}, {"drop": 20, "acc": 72.05, "ms": 2889.44}, {"drop": 0, "acc": 80.12, "ms": 4071.4}], "sub": ""}, "HoVer": {"sdm": {"acc": 67.33, "ms": 88.1}, "m1": [{"drop": 100, "acc": 53.0, "ms": 34.43}, {"drop": 95, "acc": 52.0, "ms": 41.57}, {"drop": 90, "acc": 52.33, "ms": 51.57}, {"drop": 80, "acc": 53.33, "ms": 74.74}, {"drop": 60, "acc": 56.67, "ms": 121.55}, {"drop": 40, "acc": 61.0, "ms": 174.72}, {"drop": 20, "acc": 65.33, "ms": 226.04}, {"drop": 0, "acc": 70.33, "ms": 287.83}], "sub": ""}, "EX-FEVER": {"sdm": {"acc": 63.67, "ms": 79.72}, "m1": [{"drop": 100, "acc": 41.0, "ms": 46.73}, {"drop": 95, "acc": 43.0, "ms": 61.4}, {"drop": 90, "acc": 44.33, "ms": 72.79}, {"drop": 80, "acc": 46.33, "ms": 105.48}, {"drop": 60, "acc": 53.33, "ms": 171.17}, {"drop": 40, "acc": 59.67, "ms": 244.36}, {"drop": 20, "acc": 57.67, "ms": 319.07}, {"drop": 0, "acc": 64.67, "ms": 400.59}], "sub": ""}, "MultiHop-RAG": {"sdm": {"acc": 83.0, "ms": 87.6}, "m1": [{"drop": 100, "acc": 63.0, "ms": 58.01}, {"drop": 95, "acc": 54.67, "ms": 100.83}, {"drop": 90, "acc": 58.67, "ms": 150.89}, {"drop": 80, "acc": 62.0, "ms": 268.06}, {"drop": 60, "acc": 73.0, "ms": 508.5}, {"drop": 40, "acc": 78.67, "ms": 752.73}, {"drop": 20, "acc": 80.33, "ms": 980.79}, {"drop": 0, "acc": 83.33, "ms": 1254.76}], "sub": ""}}}, {"name": "Gemma 4 E4B", "kvNote": "Hybrid KV cache (9\u00d7 smaller)", "sdmLabel": "Gemma 4 E4B SDM", "seqLabel": "Gemma 4 E4B Sequential", "data": {"Average (5 benchmarks)": {"sdm": {"acc": 69.98, "ms": 187.32}, "m1": [{"drop": 100, "acc": 53.02, "ms": 61.66}, {"drop": 95, "acc": 45.74, "ms": 197.68}, {"drop": 90, "acc": 46.59, "ms": 372.24}, {"drop": 80, "acc": 52.18, "ms": 677.41}, {"drop": 60, "acc": 60.39, "ms": 1515.14}, {"drop": 40, "acc": 66.25, "ms": 2514.66}, {"drop": 20, "acc": 70.51, "ms": 3714.24}, {"drop": 0, "acc": 75.23, "ms": 5087.1}], "sub": ""}, "Financial reports (128K)": {"sdm": {"acc": 46.85, "ms": 367.1}, "m1": [{"drop": 100, "acc": 30.07, "ms": 86.97}, {"drop": 95, "acc": 31.47, "ms": 517.46}, {"drop": 90, "acc": 36.36, "ms": 1119.47}, {"drop": 80, "acc": 41.26, "ms": 2083.01}, {"drop": 60, "acc": 49.65, "ms": 5000.09}, {"drop": 40, "acc": 60.14, "ms": 8470.73}, {"drop": 20, "acc": 67.13, "ms": 12828.34}, {"drop": 0, "acc": 64.34, "ms": 17794.96}], "sub": ""}, "Multi-doc QA (128K)": {"sdm": {"acc": 81.37, "ms": 213.91}, "m1": [{"drop": 100, "acc": 63.35, "ms": 80.36}, {"drop": 95, "acc": 60.25, "ms": 251.66}, {"drop": 90, "acc": 55.28, "ms": 422.53}, {"drop": 80, "acc": 63.98, "ms": 781.29}, {"drop": 60, "acc": 68.94, "ms": 1626.11}, {"drop": 40, "acc": 71.43, "ms": 2711.0}, {"drop": 20, "acc": 75.78, "ms": 3902.41}, {"drop": 0, "acc": 84.47, "ms": 5340.45}], "sub": ""}, "HoVer": {"sdm": {"acc": 68.0, "ms": 95.33}, "m1": [{"drop": 100, "acc": 58.67, "ms": 40.71}, {"drop": 95, "acc": 52.0, "ms": 48.63}, {"drop": 90, "acc": 53.33, "ms": 66.81}, {"drop": 80, "acc": 54.0, "ms": 101.89}, {"drop": 60, "acc": 59.67, "ms": 178.54}, {"drop": 40, "acc": 63.0, "ms": 255.09}, {"drop": 20, "acc": 68.33, "ms": 334.58}, {"drop": 0, "acc": 74.0, "ms": 410.49}], "sub": ""}, "EX-FEVER": {"sdm": {"acc": 66.67, "ms": 119.81}, "m1": [{"drop": 100, "acc": 42.67, "ms": 50.66}, {"drop": 95, "acc": 39.0, "ms": 67.36}, {"drop": 90, "acc": 40.67, "ms": 90.3}, {"drop": 80, "acc": 45.0, "ms": 143.5}, {"drop": 60, "acc": 50.67, "ms": 245.47}, {"drop": 40, "acc": 57.33, "ms": 348.29}, {"drop": 20, "acc": 58.0, "ms": 457.89}, {"drop": 0, "acc": 64.33, "ms": 564.19}], "sub": ""}, "MultiHop-RAG": {"sdm": {"acc": 87.0, "ms": 140.44}, "m1": [{"drop": 100, "acc": 70.33, "ms": 49.59}, {"drop": 95, "acc": 46.0, "ms": 103.29}, {"drop": 90, "acc": 47.33, "ms": 162.08}, {"drop": 80, "acc": 56.67, "ms": 277.35}, {"drop": 60, "acc": 73.0, "ms": 525.51}, {"drop": 40, "acc": 79.33, "ms": 788.19}, {"drop": 20, "acc": 83.33, "ms": 1047.99}, {"drop": 0, "acc": 89.0, "ms": 1325.43}], "sub": ""}}}, {"name": "Gemma 4 12B", "kvNote": "Hybrid KV cache (9\u00d7 smaller)", "sdmLabel": "Gemma 4 12B SDM", "seqLabel": "Gemma 4 12B Sequential", "data": {"Average (5 benchmarks)": {"sdm": {"acc": 75.79, "ms": 242.13}, "m1": [{"drop": 100, "acc": 60.03, "ms": 109.85}, {"drop": 95, "acc": 48.85, "ms": 411.75}, {"drop": 90, "acc": 50.41, "ms": 771.94}, {"drop": 80, "acc": 55.53, "ms": 1403.85}, {"drop": 60, "acc": 60.25, "ms": 4295.39}, {"drop": 40, "acc": 66.87, "ms": 8205.75}, {"drop": 20, "acc": 72.41, "ms": 12678.02}, {"drop": 0, "acc": 78.79, "ms": 17998.13}], "sub": ""}, "Financial reports (128K)": {"sdm": {"acc": 69.23, "ms": 533.19}, "m1": [{"drop": 100, "acc": 48.25, "ms": 168.53}, {"drop": 95, "acc": 48.25, "ms": 1085.51}, {"drop": 90, "acc": 51.05, "ms": 2292.65}, {"drop": 80, "acc": 52.45, "ms": 4223.47}, {"drop": 60, "acc": 53.85, "ms": 15722.53}, {"drop": 40, "acc": 62.94, "ms": 30982.14}, {"drop": 20, "acc": 76.22, "ms": 47321.03}, {"drop": 0, "acc": 83.22, "ms": 66023.9}], "sub": ""}, "Multi-doc QA (128K)": {"sdm": {"acc": 81.37, "ms": 340.6}, "m1": [{"drop": 100, "acc": 78.88, "ms": 147.58}, {"drop": 95, "acc": 63.98, "ms": 537.3}, {"drop": 90, "acc": 59.01, "ms": 922.41}, {"drop": 80, "acc": 60.87, "ms": 1727.35}, {"drop": 60, "acc": 67.08, "ms": 3826.55}, {"drop": 40, "acc": 76.4, "ms": 7184.16}, {"drop": 20, "acc": 79.5, "ms": 12277.98}, {"drop": 0, "acc": 90.06, "ms": 19205.6}], "sub": ""}, "HoVer": {"sdm": {"acc": 73.67, "ms": 100.97}, "m1": [{"drop": 100, "acc": 54.33, "ms": 54.69}, {"drop": 95, "acc": 51.33, "ms": 98.77}, {"drop": 90, "acc": 51.67, "ms": 135.01}, {"drop": 80, "acc": 56.0, "ms": 219.23}, {"drop": 60, "acc": 56.67, "ms": 382.98}, {"drop": 40, "acc": 59.0, "ms": 559.75}, {"drop": 20, "acc": 62.67, "ms": 727.01}, {"drop": 0, "acc": 67.33, "ms": 903.68}], "sub": ""}, "EX-FEVER": {"sdm": {"acc": 66.0, "ms": 104.59}, "m1": [{"drop": 100, "acc": 41.0, "ms": 85.87}, {"drop": 95, "acc": 40.67, "ms": 129.14}, {"drop": 90, "acc": 44.67, "ms": 183.39}, {"drop": 80, "acc": 50.33, "ms": 288.06}, {"drop": 60, "acc": 52.33, "ms": 487.66}, {"drop": 40, "acc": 59.33, "ms": 682.74}, {"drop": 20, "acc": 60.33, "ms": 903.22}, {"drop": 0, "acc": 66.33, "ms": 1129.82}], "sub": ""}, "MultiHop-RAG": {"sdm": {"acc": 88.67, "ms": 131.31}, "m1": [{"drop": 100, "acc": 77.67, "ms": 92.6}, {"drop": 95, "acc": 40.0, "ms": 208.03}, {"drop": 90, "acc": 45.67, "ms": 326.26}, {"drop": 80, "acc": 58.0, "ms": 561.15}, {"drop": 60, "acc": 71.33, "ms": 1057.21}, {"drop": 40, "acc": 76.67, "ms": 1619.95}, {"drop": 20, "acc": 83.33, "ms": 2160.84}, {"drop": 0, "acc": 87.0, "ms": 2727.64}], "sub": ""}}}, {"name": "Qwen3-4B", "kvNote": "Full 36-layer KV cache", "sdmLabel": "Qwen3-4B SDM", "seqLabel": "Qwen3-4B Sequential", "data": {"Average (5 benchmarks)": {"sdm": {"acc": 65.2, "ms": 363.76}, "m1": [{"drop": 100, "acc": 53.76, "ms": 41.8}, {"drop": 95, "acc": 54.22, "ms": 186.17}, {"drop": 90, "acc": 55.77, "ms": 302.17}, {"drop": 80, "acc": 59.82, "ms": 406.13}, {"drop": 60, "acc": 63.3, "ms": 835.16}, {"drop": 40, "acc": 66.67, "ms": 1361.39}, {"drop": 20, "acc": 66.92, "ms": 2429.09}, {"drop": 0, "acc": 68.24, "ms": 3724.34}], "sub": ""}, "Financial reports (128K)": {"sdm": {"acc": 48.32, "ms": 821.28}, "m1": [{"drop": 100, "acc": 30.2, "ms": 42.12}, {"drop": 95, "acc": 32.89, "ms": 592.0}, {"drop": 90, "acc": 37.58, "ms": 986.15}, {"drop": 80, "acc": 41.61, "ms": 1100.38}, {"drop": 60, "acc": 48.99, "ms": 2229.61}, {"drop": 40, "acc": 54.36, "ms": 3531.75}, {"drop": 20, "acc": 53.69, "ms": 7316.76}, {"drop": 0, "acc": 53.69, "ms": 11888.41}], "sub": ""}, "Multi-doc QA (128K)": {"sdm": {"acc": 72.67, "ms": 415.72}, "m1": [{"drop": 100, "acc": 55.28, "ms": 38.55}, {"drop": 95, "acc": 65.22, "ms": 121.35}, {"drop": 90, "acc": 64.6, "ms": 212.84}, {"drop": 80, "acc": 70.81, "ms": 428.84}, {"drop": 60, "acc": 70.19, "ms": 1020.07}, {"drop": 40, "acc": 68.32, "ms": 1877.53}, {"drop": 20, "acc": 69.57, "ms": 2912.14}, {"drop": 0, "acc": 74.53, "ms": 4245.34}], "sub": ""}, "HoVer": {"sdm": {"acc": 66.0, "ms": 140.21}, "m1": [{"drop": 100, "acc": 55.33, "ms": 30.65}, {"drop": 95, "acc": 54.0, "ms": 44.29}, {"drop": 90, "acc": 56.67, "ms": 63.15}, {"drop": 80, "acc": 55.67, "ms": 94.79}, {"drop": 60, "acc": 61.33, "ms": 169.86}, {"drop": 40, "acc": 66.67, "ms": 253.59}, {"drop": 20, "acc": 68.67, "ms": 340.21}, {"drop": 0, "acc": 70.0, "ms": 430.38}], "sub": ""}, "EX-FEVER": {"sdm": {"acc": 54.67, "ms": 152.98}, "m1": [{"drop": 100, "acc": 54.33, "ms": 40.05}, {"drop": 95, "acc": 51.33, "ms": 59.74}, {"drop": 90, "acc": 50.0, "ms": 78.92}, {"drop": 80, "acc": 52.33, "ms": 114.97}, {"drop": 60, "acc": 55.0, "ms": 196.32}, {"drop": 40, "acc": 59.67, "ms": 292.06}, {"drop": 20, "acc": 58.0, "ms": 391.19}, {"drop": 0, "acc": 57.67, "ms": 491.7}], "sub": ""}, "MultiHop-RAG": {"sdm": {"acc": 84.33, "ms": 288.59}, "m1": [{"drop": 100, "acc": 73.67, "ms": 57.63}, {"drop": 95, "acc": 67.67, "ms": 113.46}, {"drop": 90, "acc": 70.0, "ms": 169.77}, {"drop": 80, "acc": 78.67, "ms": 291.69}, {"drop": 60, "acc": 81.0, "ms": 559.96}, {"drop": 40, "acc": 84.33, "ms": 852.04}, {"drop": 20, "acc": 84.67, "ms": 1185.14}, {"drop": 0, "acc": 85.33, "ms": 1565.85}], "sub": ""}}}]}</script>
   </figure>
 
-  <p data-rv="445441-445846">In latency-sensitive applications such as search and agentic systems, decision models must operate within strict time budgets. For instance, Microsoft reported that even 77 ms per transformer inference was prohibitively expensive at Bing’s web-search scale. We therefore evaluate not only how accurately a model can make a decision, but also how much accuracy it can achieve within a given latency budget.</p>
+  <p data-rv="444421-444826">In latency-sensitive applications such as search and agentic systems, decision models must operate within strict time budgets. For instance, Microsoft reported that even 77 ms per transformer inference was prohibitively expensive at Bing’s web-search scale. We therefore evaluate not only how accurately a model can make a decision, but also how much accuracy it can achieve within a given latency budget.</p>
 
-  <p data-rv="445857-446600">In <a href="#fig-pareto">Figure 5</a>, we compare an SDM reading the full context against a full-attention AnyJev baseline whose latency is lowered by progressively dropping documents from its input. For Qwen3-4B, Gemma 4 E2B, and Gemma 4 E4B, AnyJev is trained with full attention on the same adaptation data as SDM. For Gemma 4 12B, training with full attention on our data across two setups and multiple learning rates did not improve over the pretrained model, which already scores very high, so we use the pretrained checkpoint as the full-attention baseline. Across all four backbones, SDMs outperform their AnyJev counterparts at the same latency on all benchmarks, with the magnitude of improvement largely depending on context length.</p>
+  <p data-rv="444837-445580">In <a href="#fig-pareto">Figure 5</a>, we compare an SDM reading the full context against a full-attention AnyJev baseline whose latency is lowered by progressively dropping documents from its input. For Qwen3-4B, Gemma 4 E2B, and Gemma 4 E4B, AnyJev is trained with full attention on the same adaptation data as SDM. For Gemma 4 12B, training with full attention on our data across two setups and multiple learning rates did not improve over the pretrained model, which already scores very high, so we use the pretrained checkpoint as the full-attention baseline. Across all four backbones, SDMs outperform their AnyJev counterparts at the same latency on all benchmarks, with the magnitude of improvement largely depending on context length.</p>
 
-  <p data-rv="446611-446981">Gemma models perform better than the Qwen model on average here since they have a much smaller KV cache per token (6&ndash;16 KB vs. 144 KB for Qwen3-4B). Having less KV cache means the <span class="sdm">SDM</span> doesn't become communication-bound, and the overhead for moving the KV cache is masked behind the model computation so we can see much larger improvements.</p>
+  <p data-rv="445591-445961">Gemma models perform better than the Qwen model on average here since they have a much smaller KV cache per token (6&ndash;16 KB vs. 144 KB for Qwen3-4B). Having less KV cache means the <span class="sdm">SDM</span> doesn't become communication-bound, and the overhead for moving the KV cache is masked behind the model computation so we can see much larger improvements.</p>
 
-  <h3 id="clm" data-rv="447002-447051">Answer selection (via contrastive language model)</h3>
+  <h3 id="clm" data-rv="445982-446031">Answer selection (via contrastive language model)</h3>
 
-  <p data-rv="447063-448131">Contrastive Language Models (CLMs)<sup class="c"><a href="#r13">13</a></sup> address the same multiple-choice
+  <p data-rv="446043-447111">Contrastive Language Models (CLMs)<sup class="c"><a href="#r13">13</a></sup> address the same multiple-choice
     selection problem, with a different scoring method. A CLM encodes the question and retrieved documents into one vector, encodes each candidate answer
     into the same space, and picks the option with the highest cosine similarity. Keeping the options separate from the context also allows fixed sets of answers to be embedded once and reused across requests. We evaluate on
     general-knowledge questions from <a href="https://huggingface.co/datasets/nvidia/Nemotron-CC-v2.1" target="_blank"
@@ -4855,7 +4836,7 @@
       class="c"><a href="#r13">13</a></sup>). Applying <span class="sdm">SDM</span> to the CLM setup speeds up Gemma 4 E2B by 7.8&times; and Qwen3-4B by 5.3&times; while having almost the same performance (<a href="#fig-clm">Figure 6</a>).</p>
 
 <details class="mech" id="mech-clm">
-    <summary data-rv="448187-448580">
+    <summary data-rv="447167-447560">
       <svg class="mech-chev" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
           stroke-linejoin="round" />
@@ -4864,7 +4845,7 @@
       <span class="mech-sum-title">Contrastive state&ndash;action selection (Kwok et al., 2026)</span>
     </summary>
     <div class="mech-body">
-      <p class="mech-lead" data-rv="448646-449054">A <strong>Contrastive Language Model (CLM)</strong><sup class="c"><a href="#r13">13</a></sup>
+      <p class="mech-lead" data-rv="447626-448034">A <strong>Contrastive Language Model (CLM)</strong><sup class="c"><a href="#r13">13</a></sup>
         uses two MLP projection heads on top of the LLM backbone, one for mapping the current
         state and one for mapping each candidate option into a shared <em>d</em>-dimensional space. Interestingly, it keeps option text out of the state prompt so option embeddings can be reused across different queries.</p>
 
@@ -4996,7 +4977,7 @@
   </details>
 
   <figure class="rx-fig" id="fig-clm">
-    <div class="rx-legend" data-rv="457622-458259"><span class="leg-sdm"><svg width="14" height="14">
+    <div class="rx-legend" data-rv="456602-457239"><span class="leg-sdm"><svg width="14" height="14">
           <circle cx="7" cy="7" r="5" fill="var(--brand)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="1" />
         </svg>SDM</span><span><svg width="22" height="12">
           <line x1="1" y1="6" x2="21" y2="6" stroke="var(--rx-joint)" stroke-width="2.1" />
@@ -5005,25 +4986,25 @@
           <circle cx="6" cy="6" r="3.6" fill="var(--bg, #fff)" stroke="var(--rx-joint)" stroke-width="1.8" />
         </svg>Question only</span></div>
     <div class="rx-panels"></div>
-    <figcaption class="rx-cap" data-rv="458331-458812"><strong>Figure 6. Answer selection: <span class="sdm">SDM</span> vs. CLM.</strong> Evaluation is done on 2,000
+    <figcaption class="rx-cap" data-rv="457311-457792"><strong>Figure 6. Answer selection: <span class="sdm">SDM</span> vs. CLM.</strong> Evaluation is done on 2,000
       held-out questions using a single H100.<sup class="c"><a href="#fn5">e</a></sup> The blue line connects CLM with question-only input
       (hollow circle) to full retrieved documents (solid circle).&nbsp;<span class="sdm">SDM</span>&nbsp;reads the full documents from stored states. Qwen models read three documents and&nbsp;Gemma 4 E2B
       reads five documents.</figcaption>
     <script type="application/json">{"baseName": "CLM", "groups": ["Held-out questions"], "models": [{"name": "Qwen3-0.6B", "data": {"Held-out questions": {"q": 70.65, "j": 77.4, "b": 77.45, "jms": 143.91, "bms": 87.91, "qms": 36.86}}, "xTitle": "Latency, ms (batch 16)"}, {"name": "Qwen3-4B", "data": {"Held-out questions": {"q": 72.6, "j": 79.45, "b": 79.15, "jms": 587.01, "bms": 111.67, "qms": 52.0}}, "xTitle": "Latency, ms (batch 16)"}, {"name": "Gemma 4 E2B", "data": {"Held-out questions": {"q": 70.3, "j": 75.7, "b": 76.35, "jms": 289.05, "bms": 37.03, "qms": 47.87}}, "xTitle": "Latency, ms (batch 8)"}], "dp": 2, "metricShort": "points", "sameTxt": "same accuracy", "minSpan": 10, "xTitle": "Latency, ms", "yTitle": "Accuracy (%)", "qName": "Question only"}</script>
   </figure>
 
-  <p data-rv="459622-459893">By applying SDMs to both AnyJev and CLMs, we demonstrate that our approach is not tied to a particular decision model architecture or scoring mechanism. We further explore this generality through reranking, another decision-making task that uses a different architecture.</p>
+  <p data-rv="458602-458873">By applying SDMs to both AnyJev and CLMs, we demonstrate that our approach is not tied to a particular decision model architecture or scoring mechanism. We further explore this generality through reranking, another decision-making task that uses a different architecture.</p>
 
-  <h3 id="rerank" data-rv="459917-459926">Reranking</h3>
+  <h3 id="rerank" data-rv="458897-458906">Reranking</h3>
 
-  <p data-rv="459938-460664">Reranking is a crucial component of search and retrieval-augmented generation (RAG) pipelines.<sup class="c"><a href="#r15">15</a></sup> When a user searches on a site like Amazon or sends a question to a RAG
+  <p data-rv="458918-459644">Reranking is a crucial component of search and retrieval-augmented generation (RAG) pipelines.<sup class="c"><a href="#r15">15</a></sup> When a user searches on a site like Amazon or sends a question to a RAG
     system, a fast first-stage retriever grabs a rough pool of candidates, for example the top 100 passages via BM25 or dense
     embeddings. Then a reranker reads those candidates together with the query and re-orders them so the right results
     land at the top. E2Rank<sup class="c"><a href="#r4">4</a></sup> turns an LLM into a listwise reranker that scores
     the whole pool in one forward pass. Running E2Rank as an <span class="sdm">SDM</span> speeds up reranking by 5.1× on Qwen3-4B and 8.9× on Gemma 4 E2B.</p>
 
   <details class="mech" id="mech-rerank">
-    <summary data-rv="460725-461110">
+    <summary data-rv="459705-460090">
       <svg class="mech-chev" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
           stroke-linejoin="round" />
@@ -5032,7 +5013,7 @@
       <span class="mech-sum-title">Single-pass listwise reranking (Liu et al., 2025)</span>
     </summary>
     <div class="mech-body">
-      <p class="mech-lead" data-rv="461176-461662"><strong>E2Rank</strong><sup class="c"><a href="#r4">4</a></sup> uses a text-embedding LLM as a listwise reranker. E2Rank embeds a listwise prompt containing the top-<em>N</em> retrieved documents and the query, then scores every candidate by cosine similarity against its precomputed retrieval embedding. In our experiments, we include up to <em>N</em> = 16 top candidate documents in the prompt to form the contextualized query embedding and score the entire retrieved pool against it.</p>
+      <p class="mech-lead" data-rv="460156-460642"><strong>E2Rank</strong><sup class="c"><a href="#r4">4</a></sup> uses a text-embedding LLM as a listwise reranker. E2Rank embeds a listwise prompt containing the top-<em>N</em> retrieved documents and the query, then scores every candidate by cosine similarity against its precomputed retrieval embedding. In our experiments, we include up to <em>N</em> = 16 top candidate documents in the prompt to form the contextualized query embedding and score the entire retrieved pool against it.</p>
 
       <div class="mech-viz">
         <svg viewBox="0 0 620 218" role="img"
@@ -5150,33 +5131,12 @@
           <text x="542" y="186" text-anchor="middle" font-size="8.8" fill="var(--muted)">are reranked as well</text>
         </svg>
       </div>
-
-      <div class="mech-steps">
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="469989-470043"><span class="mech-step-n">1</span>Reuse doc embeddings</div>
-          <p data-rv="470063-470231">First-stage dense retrieval already embeds each document independently as <strong>e<sub>d</sub></strong>
-            (L2-normalized hidden state at <code>[EOS]</code>).</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="470318-470373"><span class="mech-step-n">2</span>Embed listwise prompt</div>
-          <p data-rv="470393-470596">Pack the top-<em>N</em> candidates and the query into one prompt (like pseudo-relevance feedback) and take
-            the final hidden state at <code>[EOS]</code> as <strong>e<sub>prompt</sub></strong>.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h" data-rv="470683-470736"><span class="mech-step-n">3</span>Sort all candidates</div>
-          <p data-rv="470756-470977">Score the full retrieved pool (e.g., all 100 docs) by <strong>cos(e<sub>prompt</sub>,
-              e<sub>d</sub>)</strong> and sort descending, which also reranks candidates outside the top-<em>N</em>
-            prompt.</p>
-        </div>
-      </div>
-
-      <p class="mech-why" data-rv="471037-471327"><strong>Where the bottleneck sits.</strong> E2Rank eliminates decoding, so most of the cost is processing the top-<em>N</em> candidate documents in the listwise prompt. Applying <span class="sdm">SDM</span> replaces that repeated document processing with precomputed <em>memory states</em>.</p>
     </div>
   </details>
 
   <figure class="rx-fig" id="fig-rerank">
     <div class="rx-tabs" role="group" aria-label="Dataset family"></div>
-    <div class="rx-legend" data-rv="471499-472136"><span class="leg-sdm"><svg width="14" height="14">
+    <div class="rx-legend" data-rv="469037-469674"><span class="leg-sdm"><svg width="14" height="14">
           <circle cx="7" cy="7" r="5" fill="var(--brand)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="1" />
         </svg>SDM</span><span><svg width="22" height="12">
           <line x1="1" y1="6" x2="21" y2="6" stroke="var(--rx-joint)" stroke-width="2.1" />
@@ -5185,19 +5145,19 @@
           <circle cx="6" cy="6" r="3.6" fill="var(--bg, #fff)" stroke="var(--rx-joint)" stroke-width="1.8" />
         </svg>Query only</span></div>
     <div class="rx-panels"></div>
-    <figcaption class="rx-cap" data-rv="472208-472654"><strong>Figure 7. Reranking: <span class="sdm">SDM</span> vs. E2Rank.</strong> Reranking quality (macro nDCG@10) against batch latency across
+    <figcaption class="rx-cap" data-rv="469746-470192"><strong>Figure 7. Reranking: <span class="sdm">SDM</span> vs. E2Rank.</strong> Reranking quality (macro nDCG@10) against batch latency across
       34 retrieval datasets on one H100.<sup class="c"><a href="#fn5">e</a></sup> The blue line connects E2Rank with query-only input (hollow circle) to full candidate documents (solid circle); the red <span class="sdm">SDM</span> point reads the same candidate documents from stored memory states.&nbsp;</figcaption>
     <script type="application/json">{"baseName": "E2Rank", "groups": ["All 34 datasets", "TREC and BEIR (10)", "BRIGHT (12)", "Long documents (4)", "Product search (8)"], "models": [{"name": "Qwen3-0.6B", "xTitle": "Latency, ms (batch 8)", "data": {"All 34 datasets": {"q": 47.55, "j": 49.1, "b": 49.11, "jms": 162.57, "bms": 105.02, "qms": 7.53}, "TREC and BEIR (10)": {"q": 53.76, "j": 54.45, "b": 54.89, "jms": 239.75, "bms": 121.56, "qms": 8.29}, "BRIGHT (12)": {"q": 24.27, "j": 27.71, "b": 27.8, "jms": 171.23, "bms": 112.07, "qms": 14.45}, "Long documents (4)": {"q": 55.63, "j": 57.11, "b": 55.83, "jms": 1118.0, "bms": 334.82, "qms": 7.78}, "Product search (8)": {"q": 70.66, "j": 70.46, "b": 70.51, "jms": 126.3, "bms": 96.19, "qms": 7.2}}}, {"name": "Qwen3-4B", "xTitle": "Latency, ms (batch 8)", "data": {"All 34 datasets": {"q": 50.36, "j": 52.7, "b": 52.58, "jms": 662.67, "bms": 130.09, "qms": 10.33}, "TREC and BEIR (10)": {"q": 56.3, "j": 57.37, "b": 57.26, "jms": 935.28, "bms": 149.09, "qms": 11.11}, "BRIGHT (12)": {"q": 27.17, "j": 31.37, "b": 31.68, "jms": 720.71, "bms": 154.89, "qms": 31.04}, "Long documents (4)": {"q": 59.64, "j": 62.87, "b": 62.04, "jms": 3946.74, "bms": 435.45, "qms": 11.72}, "Product search (8)": {"q": 73.07, "j": 73.77, "b": 73.37, "jms": 536.48, "bms": 117.86, "qms": 9.39}}}, {"name": "Gemma 4 E2B", "xTitle": "Latency, ms (batch 8)", "data": {"All 34 datasets": {"q": 47.13, "j": 50.25, "b": 50.06, "jms": 316.3, "bms": 35.48, "qms": 15.16}, "TREC and BEIR (10)": {"q": 53.26, "j": 54.79, "b": 55.42, "jms": 413.58, "bms": 37.65, "qms": 15.74}, "BRIGHT (12)": {"q": 23.1, "j": 28.84, "b": 28.19, "jms": 371.71, "bms": 69.04, "qms": 23.36}, "Long documents (4)": {"q": 55.35, "j": 60.18, "b": 58.9, "jms": 1250.26, "bms": 48.98, "qms": 16.59}, "Product search (8)": {"q": 71.39, "j": 71.71, "b": 71.75, "jms": 277.87, "bms": 33.55, "qms": 14.74}}}], "dp": 2, "metricShort": "nDCG@10", "minSpan": 5, "xTitle": "Latency, ms", "yTitle": "nDCG@10", "qName": "Query only"}</script>
   </figure>
 
-  <p data-rv="474714-474906">In <a href="#fig-rerank">Figure 7</a>, <span class="sdm">SDMs</span> match E2Rank within 0.2
+  <p data-rv="472252-472444">In <a href="#fig-rerank">Figure 7</a>, <span class="sdm">SDMs</span> match E2Rank within 0.2
     nDCG@10 points across all three models, retaining over 94% of its gain over query-only scoring.</p>
 
-  <h2 class="sec" id="fast" data-rv="474940-474966">Loading memory states fast</h2>
+  <h2 class="sec" id="fast" data-rv="472478-472504">Loading memory states fast</h2>
 
-  <p data-rv="474978-475678">Caching <em>memory states</em> is beneficial only when loading the states from SSD and processing the query is faster than the GPU recomputing the documents and query from scratch. However, a naive <code>torch.load</code> loader runs &gt;3× slower than recomputing from scratch. We address both disk I/O and variable-length GPU execution by combining overlapped SSD streaming, unpadded batch kernels, and SplitZip compression<sup class="c"><a href="#r19">19</a></sup>, without quantizing memory states or sacrificing accuracy. End to end, cached serving achieves a 9.3× speedup over vLLM on Qwen3-4B at 23K document tokens and a <strong>27.1× speedup</strong> on Gemma 4 E2B at 15.5K document tokens.</p>
+  <p data-rv="472516-473216">Caching <em>memory states</em> is beneficial only when loading the states from SSD and processing the query is faster than the GPU recomputing the documents and query from scratch. However, a naive <code>torch.load</code> loader runs &gt;3× slower than recomputing from scratch. We address both disk I/O and variable-length GPU execution by combining overlapped SSD streaming, unpadded batch kernels, and SplitZip compression<sup class="c"><a href="#r19">19</a></sup>, without quantizing memory states or sacrificing accuracy. End to end, cached serving achieves a 9.3× speedup over vLLM on Qwen3-4B at 23K document tokens and a <strong>27.1× speedup</strong> on Gemma 4 E2B at 15.5K document tokens.</p>
 
-  <p data-rv="475689-476173">As inputs get longer, the computational cost of standard full attention grows quadratically, whereas the cost of loading precomputed memory states scales linearly with cache size. For models with compact caches, such as Gemma 4 E2B and Gemma 4 E4B, this difference enables cached serving to be up to <strong>52&times; faster</strong> on 128K contexts (<a
+  <p data-rv="473227-473711">As inputs get longer, the computational cost of standard full attention grows quadratically, whereas the cost of loading precomputed memory states scales linearly with cache size. For models with compact caches, such as Gemma 4 E2B and Gemma 4 E4B, this difference enables cached serving to be up to <strong>52&times; faster</strong> on 128K contexts (<a
       href="#fig-pareto">Figure 5</a>) and over 20&times; faster on long-document reranking (<a
       href="#fig5">Figure 9</a>).</p>
 
@@ -5213,7 +5173,7 @@
     </button>
     <div class="sec-details-body" id="fast-details-body" hidden>
 
-  <p data-rv="476819-477085">On the Qwen3-4B reranking benchmark (20.8K average document tokens), each query&rsquo;s <em>memory states</em> take
+  <p data-rv="474357-474623">On the Qwen3-4B reranking benchmark (20.8K average document tokens), each query&rsquo;s <em>memory states</em> take
     3.07 GB on disk as a KV cache. <a href="#fig-loading">Figure 8</a> tracks how each loader change cuts the time to
     move that data onto an H100.</p>
 
@@ -5502,7 +5462,7 @@
     <div class="ls-stage" id="ls-stage">
       <div class="ls-bar-head">
         <span class="ls-ctx" id="ls-ctx-left"><strong>Qwen3-4B</strong> &middot; 20.8K avg tokens &middot; H100 GPU &middot; batch size = 1</span>
-        <div class="ls-hero" data-rv="482834-482997">
+        <div class="ls-hero" data-rv="480372-480535">
           <span class="ls-num bad" id="ls-num">2,126 ms</span>
           <span class="ls-badge bad" id="ls-badge">3.1&times; slower than recompute</span>
         </div>
@@ -5513,7 +5473,7 @@
       <svg class="ls-svg" id="ls-mech" viewBox="0 0 620 38" aria-hidden="true"></svg>
     </div>
 
-    <figcaption data-rv="483595-484121"><strong>Figure 8.</strong> Step-by-step latency descent on an 80-query long-context reranking
+    <figcaption data-rv="481133-481659"><strong>Figure 8.</strong> Step-by-step latency descent on an 80-query long-context reranking
       benchmark (single H100 80 GB, BF16, cold reads from local NVMe RAID0). Steps 1–4 measure Qwen3-4B (20.8K
       average document tokens, 3.07 GB KV/query) at batch size 1; Step 5 compares Qwen3-4B against global-layer-only
       Gemma caches on the same 80 queries against E2Rank (using vLLM) at the same batch size (batch 8 for Qwen3-4B and
@@ -5522,11 +5482,11 @@
     <div class="ls-steps" id="ls-steps">
       <div class="ls-step active" data-step="0" data-tone="bad" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="484326-484442"><span class="ls-step-kicker">1.</span>Starting point: <code>torch.load</code> is
+          <h4 class="ls-step-title" data-rv="481864-481980"><span class="ls-step-kicker">1.</span>Starting point: <code>torch.load</code> is
             slower than recomputing</h4>
           <span class="ls-step-stat">2,126 ms/query &middot; 2.0 GB/s</span>
         </div>
-        <p data-rv="484551-484995">Cold-reading standard PyTorch files with <code>torch.load</code> takes <strong>2,126 ms/query</strong> and
+        <p data-rv="482089-482533">Cold-reading standard PyTorch files with <code>torch.load</code> takes <strong>2,126 ms/query</strong> and
           leaves the GPU idle almost the entire time. Buffered disk reads and unpickling burn 1,570 ms, copying tensors
           from pageable host memory adds 494 ms, and the query pass plus scoring finishes in 62 ms. At that speed,
           loading the cache is &gt;3&times; slower than recomputing the documents on the GPU (677 ms).</p>
@@ -5534,64 +5494,64 @@
 
       <div class="ls-step" data-step="1" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="485157-485259"><span class="ls-step-kicker">2.</span>Raw GPU-ready files and direct reads into
+          <h4 class="ls-step-title" data-rv="482695-482797"><span class="ls-step-kicker">2.</span>Raw GPU-ready files and direct reads into
             pinned RAM</h4>
           <span class="ls-step-stat">115.3 ms/query &middot; 18.4&times; faster than torch.load</span>
         </div>
-        <p data-rv="485394-485895">Each document is saved as a plain binary file in GPU memory order, with each layer&rsquo;s keys and values
+        <p data-rv="482932-483433">Each document is saved as a plain binary file in GPU memory order, with each layer&rsquo;s keys and values
           stored as one contiguous block so bytes off disk need no unpacking or reshaping. A thread pool bypasses the
           OS page cache and reads straight from the SSD into pinned CPU memory, fetching each layer&rsquo;s slices in
           a single read. From there, background PCIe DMA transfers the buffers to the GPU without staging copies or
           special storage-to-GPU hardware.</p>
-        <p data-rv="485911-486209">This reduces latency to <strong>115.3 ms/query</strong>, 5.9&times; faster than recomputing. SSD reads and
+        <p data-rv="483449-483747">This reduces latency to <strong>115.3 ms/query</strong>, 5.9&times; faster than recomputing. SSD reads and
           GPU copies finish in 78.4 ms (39.9 GB/s), but the model still waits for the entire cache to arrive before
           starting, adding 36.9 ms of query compute and scoring at the end.</p>
       </div>
 
       <div class="ls-step" data-step="2" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="486371-486471"><span class="ls-step-kicker">3.</span>Overlapping disk reads, GPU transfers, and
+          <h4 class="ls-step-title" data-rv="483909-484009"><span class="ls-step-kicker">3.</span>Overlapping disk reads, GPU transfers, and
             compute</h4>
           <span class="ls-step-stat">84.3 ms/query &middot; 8.0&times; faster than recompute</span>
         </div>
-        <p data-rv="486603-487209">We pipeline disk reads, host-to-GPU transfers, and layer execution across all 36 layers using two alternating
+        <p data-rv="484141-484747">We pipeline disk reads, host-to-GPU transfers, and layer execution across all 36 layers using two alternating
           CPU buffers: while the loader reads layer <em>i</em>+1 from SSD, layer <em>i</em> copies over PCIe and
           layer <em>i</em>&minus;1 computes on the GPU. Because each layer&rsquo;s query pass is so brief, Python launch
           overhead would otherwise add up. We avoid that with CUDA graphs, pre-recording each layer&rsquo;s key
           rotation and forward pass for a small set of fixed buffer sizes, updating inputs in place, and replaying the
           graph on every query.</p>
-        <p data-rv="487225-487523">Hiding compute behind transfers reduces latency to <strong>84.3 ms/query</strong>, 8.0&times; faster than
+        <p data-rv="484763-485061">Hiding compute behind transfers reduces latency to <strong>84.3 ms/query</strong>, 8.0&times; faster than
           recomputing. Even in this case, the SSD utilizes 39.5 GB/s while it can utilize 61&ndash;68 GB/s. This is
           mainly because we are reading small fragments that average 5.3 MB.</p>
       </div>
 
       <div class="ls-step" data-step="3" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="487685-487761"><span class="ls-step-kicker">4.</span>Grouping layers into larger disk reads</h4>
+          <h4 class="ls-step-title" data-rv="485223-485299"><span class="ls-step-kicker">4.</span>Grouping layers into larger disk reads</h4>
           <span class="ls-step-stat">84.3 &rarr; 70.3 ms (b1) &middot; 61.3 ms (b8)</span>
         </div>
-        <p data-rv="487884-488288">We improve SSD utilization by transferring multiple layers&rsquo; KV cache at once, up to 256 MiB, which is
+        <p data-rv="485422-485826">We improve SSD utilization by transferring multiple layers&rsquo; KV cache at once, up to 256 MiB, which is
           equal to 2 to 6 layers. This increases throughput to 49.6 GB/s and reduces latency to
           <strong>70.3 ms/query</strong> (9.6&times; faster than recomputing). This number needs to be tuned per model
           since they have different KV cache sizes relative to computation FLOPs.</p>
-        <p data-rv="488304-488551">A byte budget also adapts automatically to batching: at batch 4 or 8, a single layer is already large enough
+        <p data-rv="485842-486089">A byte budget also adapts automatically to batching: at batch 4 or 8, a single layer is already large enough
           to saturate the drives, so the loader drops to 1&ndash;2 layers per read and reaches <strong>61.3
             ms/query</strong>.</p>
       </div>
 
       <div class="ls-step" data-step="4" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="488713-488777"><span class="ls-step-kicker">5.</span>Storing only global layers</h4>
+          <h4 class="ls-step-title" data-rv="486251-486315"><span class="ls-step-kicker">5.</span>Storing only global layers</h4>
           <span class="ls-step-stat">59.2 &rarr; 7.8&ndash;9.3 ms/query</span>
         </div>
-        <p data-rv="488888-489774">As we approach the SSD and PCIe bandwidth limits, further speedups without quantizing the states require reducing the number of bytes loaded per token. Gemma 3/4 families mix local sliding-window layers (which attend only to nearby tokens)
+        <p data-rv="486426-487312">As we approach the SSD and PCIe bandwidth limits, further speedups without quantizing the states require reducing the number of bytes loaded per token. Gemma 3/4 families mix local sliding-window layers (which attend only to nearby tokens)
           with a few global layers that attend across the whole context.<sup class="c"><a href="#r16">16</a></sup>
           Because local layers primarily capture within-document information while global layers enable cross-talk between documents,<sup
             class="c"><a href="#r17">17</a>,<a href="#r18">18</a></sup> we omit local layers from the SSD cache. At
           query time, local layers see only the shared prompt and the query, and disk reads fetch only the global
           layers. For example, Qwen3-4B has 144 KB of global attention KV cache per token, while Gemma 4 E2B has 6 KB
           and Gemma 3 4B has 20 KB per token.</p>
-        <p data-rv="489790-490096">On this benchmark, total cache size drops from 238 GB on Qwen3-4B to 24.6 GB on Gemma 3 4B and 7.4 GB on
+        <p data-rv="487328-487634">On this benchmark, total cache size drops from 238 GB on Qwen3-4B to 24.6 GB on Gemma 3 4B and 7.4 GB on
           Gemma 4 E2B (over 30&times; smaller). Latency falls from 59.2 ms to <strong>7.8&ndash;9.3
             ms/query</strong>, up to 23.4&times; faster than vLLM recomputing at the same batch size.</p>
       </div>
@@ -5964,9 +5924,9 @@
     })();
   </script>
 
-  <h3 id="ragged-sdm" data-rv="509084-509131">Running variable-length batches fast on the GPU</h3>
+  <h3 id="ragged-sdm" data-rv="506622-506669">Running variable-length batches fast on the GPU</h3>
 
-  <p data-rv="509143-509869">The storage pipeline in <a href="#fig-loading">Figure 8</a> clears the disk bottleneck when queries in a batch
+  <p data-rv="506681-507407">The storage pipeline in <a href="#fig-loading">Figure 8</a> clears the disk bottleneck when queries in a batch
     have similar lengths, as on <code>trec-ps-2024</code>. On variable-length batches, the bottleneck shifts back onto
     the GPU. A single batch on <code>bright-robotics</code> can mix an 88-token query with a 4,172-token one. Padding
     that batch into a rectangle scales KV memory and attention compute to the longest row and forces a slower masked
@@ -5978,7 +5938,7 @@
     <div class="ls-stage" id="rg-stage">
       <div class="ls-bar-head">
         <span class="ls-ctx" id="rg-ctx-left"><strong>Qwen3-4B</strong> &middot; 3.3K avg doc tokens &middot; H100 GPU &middot; batch size = 8</span>
-        <div class="ls-hero" data-rv="510170-510331">
+        <div class="ls-hero" data-rv="507708-507869">
           <span class="ls-num bad" id="rg-num">991 ms</span>
           <span class="ls-badge bad" id="rg-badge">2.1&times; slower than recompute</span>
         </div>
@@ -5987,17 +5947,17 @@
         aria-label="GPU execution latency progression for Qwen3-4B (3.3K avg doc tokens, H100 GPU, batch size 8) starting from Figure 8's padded runner at 991 ms, dropping to 190 ms by packing rows back-to-back without padding, and to 117 ms after kernel optimizations."></svg>
     </div>
 
-    <figcaption data-rv="510728-511029"><strong>Figure 8b.</strong> GPU-side latency descent starting from the end of Figure 8 on a
+    <figcaption data-rv="508266-508567"><strong>Figure 8b.</strong> GPU-side latency descent starting from the end of Figure 8 on a
       variable-length batched workload (<code>bright-robotics</code>, Qwen3-4B, batch 8, single H100, with
       layer-by-layer SSD streaming overlapped with GPU work).<sup class="c"><a href="#fn5">e</a></sup></figcaption>
 
     <div class="ls-steps" id="rg-steps">
       <div class="ls-step active" data-step="0" data-tone="bad" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="511234-511320"><span class="ls-step-kicker">1.</span>Starting point: padded batches (end of Figure 8)</h4>
+          <h4 class="ls-step-title" data-rv="508772-508858"><span class="ls-step-kicker">1.</span>Starting point: padded batches (end of Figure 8)</h4>
           <span class="ls-step-stat">991 ms/batch &middot; 2.1&times; slower than recompute</span>
         </div>
-        <p data-rv="511451-511840">Padding every row to the longest sequence and masking out the extra tokens leaves &gt;50% of slots empty.
+        <p data-rv="508989-509378">Padding every row to the longest sequence and masking out the extra tokens leaves &gt;50% of slots empty.
           The attention mask also forces PyTorch off FlashAttention onto a slower masked kernel. Streaming the
           document states from SSD finishes in 73 ms, while the padded GPU pass takes <strong>991 ms</strong>
           (2.1&times; slower than vLLM recomputing at 480 ms).</p>
@@ -6005,26 +5965,26 @@
 
       <div class="ls-step" data-step="1" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="512002-512081"><span class="ls-step-kicker">2.</span>Packing rows back-to-back without padding</h4>
+          <h4 class="ls-step-title" data-rv="509540-509619"><span class="ls-step-kicker">2.</span>Packing rows back-to-back without padding</h4>
           <span class="ls-step-stat">991 &rarr; 190.0 ms &middot; 5.2&times; faster</span>
         </div>
-        <p data-rv="512204-512600">We concatenate all eight rows back-to-back into a single flat buffer, tracking only each row&rsquo;s start and end offsets. Each document remains contiguous in memory for direct SSD streaming. An unpadded buffer also lets us call variable-length FlashAttention directly. Batch
+        <p data-rv="509742-510138">We concatenate all eight rows back-to-back into a single flat buffer, tracking only each row&rsquo;s start and end offsets. Each document remains contiguous in memory for direct SSD streaming. An unpadded buffer also lets us call variable-length FlashAttention directly. Batch
           latency falls more than 5&times; to <strong>190 ms</strong>, already 2.5&times; faster than vLLM recomputing.</p>
       </div>
 
       <div class="ls-step" data-step="2" data-tone="good" tabindex="0">
         <div class="ls-step-head">
-          <h4 class="ls-step-title" data-rv="512762-512820"><span class="ls-step-kicker">3.</span>Kernel optimizations</h4>
+          <h4 class="ls-step-title" data-rv="510300-510358"><span class="ls-step-kicker">3.</span>Kernel optimizations</h4>
           <span class="ls-step-stat">190.0 &rarr; 117.4 ms &middot; 8.4&times; faster (4.1&times; vs. recompute)</span>
         </div>
-        <p data-rv="512972-513713">Removing padding leaves per-layer kernel launches and memory traffic as the main GPU cost. We fuse the RoPE
+        <p data-rv="510510-511251">Removing padding leaves per-layer kernel launches and memory traffic as the main GPU cost. We fuse the RoPE
           position rotation of cached document keys into a single in-place kernel and compile the projection and MLP
           blocks. On Gemma&rsquo;s local sliding-window layers, we reuse one pre-allocated GPU buffer across batches to
           hold the shared prompt and query keys and values, avoiding per-batch memory allocations before running
           sliding-window attention. For contrastive answer selection, we concatenate all candidate options in a batch
           back-to-back into one unpadded sequence and encode them in a single variable-length FlashAttention pass
           instead of padding to the longest option.</p>
-        <p data-rv="513729-513996">Batch latency on <code>bright-robotics</code> drops to <strong>117.4 ms</strong> (4.1&times; faster than
+        <p data-rv="511267-511534">Batch latency on <code>bright-robotics</code> drops to <strong>117.4 ms</strong> (4.1&times; faster than
           vLLM). On longer workloads like <code>bright-stackoverflow</code>, the 93 ms of GPU compute hides behind the
           174 ms layer-by-layer SSD stream.</p>
       </div>
@@ -6232,7 +6192,7 @@
     })();
   </script>
 
-  <p data-rv="522812-523184">We timed the full 34-dataset reranking suite against vLLM recomputing across contexts from a few hundred tokens to
+  <p data-rv="520350-520722">We timed the full 34-dataset reranking suite against vLLM recomputing across contexts from a few hundred tokens to
     over 20K (<a href="#fig5">Figure 9</a>). Across that sweep, caching gains depend mainly on context length. It shows
     that <span class="sdm">SDM</span> will scale very well as we go to longer context lengths and models expand their
     context length.</p>
@@ -6457,7 +6417,7 @@
     </div>
     <div class="sp-plot"></div>
     <div class="sp-tip" role="status" aria-live="polite"></div>
-    <figcaption class="sp-cap" data-rv="527860-528045"><strong>Figure 9.</strong> Speedup over E2Rank (vLLM) against document
+    <figcaption class="sp-cap" data-rv="525398-525583"><strong>Figure 9.</strong> Speedup over E2Rank (vLLM) against document
       length across all 34 reranking datasets on one H100 (one dot per dataset). Use the buttons to switch models.</figcaption>
     <script type="application/json"
       id="sp-data">{"models": [{"id": "gemma4e2b", "name": "Gemma 4 E2B (batch 8)", "overall": 8.91, "yMax": 30, "yTicks": [0, 5, 10, 15, 20, 25, 30], "rows": [["signal", 383, 1.26, 28.73, 36.19], ["dl20", 1366, 3.46, 27.13, 94.01], ["dl19", 1385, 3.64, 26.97, 98.12], ["dbpedia", 1465, 3.74, 27.47, 102.75], ["esci-reranking-us", 2019, 4.68, 30.0, 140.53], ["esci-reranking-jp", 2095, 4.16, 34.73, 144.57], ["bright-pony", 2455, 4.42, 39.07, 172.8], ["bright-biology", 2870, 4.62, 43.69, 201.84], ["esci-reranking-es", 2977, 5.71, 35.2, 200.97], ["amazon-c4", 3148, 5.52, 39.84, 219.77], ["bright-sustainable-living", 3230, 4.62, 49.17, 227.0], ["bright-robotics", 3440, 2.08, 135.6, 282.7], ["bright-earth-science", 4039, 6.38, 44.85, 286.15], ["esci-us-test", 4702, 9.32, 34.03, 317.11], ["nfc", 4792, 9.91, 32.99, 326.83], ["covid", 5290, 9.66, 36.96, 357.11], ["bright-aops", 5427, 7.94, 47.32, 375.89], ["bright-economics", 5459, 6.89, 55.77, 384.46], ["bright-psychology", 5603, 7.49, 53.39, 399.96], ["bright-theoremqa-theorems", 5653, 8.57, 46.35, 396.96], ["scifact", 5700, 10.3, 37.88, 390.37], ["bright-theoremqa-questions", 6194, 8.8, 49.06, 431.63], ["bright-leetcode", 7489, 3.76, 147.21, 553.46], ["bright-stackoverflow", 8196, 6.08, 103.72, 631.01], ["wands", 9045, 15.88, 40.97, 650.42], ["touche", 10621, 18.39, 42.8, 786.81], ["robust04-full", 14152, 22.55, 48.45, 1092.54], ["robust04", 14178, 17.07, 64.05, 1092.99], ["news", 14542, 24.04, 46.99, 1129.36], ["dl20-doc", 14557, 24.72, 45.74, 1130.4], ["dl19-doc", 14684, 24.2, 46.92, 1135.6], ["trec-ps-2024", 15497, 27.14, 45.06, 1223.1], ["trec-ps-2023", 15674, 26.04, 47.53, 1237.57], ["mldr-en", 16377, 26.54, 49.44, 1312.25]]}, {"id": "gemma3", "name": "Gemma 3 4B (batch 16)", "overall": 10.35, "yMax": 25, "yTicks": [0, 5, 10, 15, 20, 25], "rows": [["signal", 383, 1.55, 66.46, 103.22], ["dl20", 1366, 4.57, 61.47, 280.77], ["dl19", 1385, 4.45, 61.9, 275.62], ["dbpedia", 1465, 4.67, 63.73, 297.9], ["esci-reranking-us", 2019, 5.78, 69.48, 401.66], ["esci-reranking-jp", 2095, 6.07, 67.51, 409.84], ["bright-pony", 2455, 4.73, 104.1, 492.23], ["bright-biology", 2870, 5.27, 108.3, 570.56], ["esci-reranking-es", 2977, 8.48, 67.38, 571.3], ["amazon-c4", 3148, 6.25, 99.6, 622.54], ["bright-sustainable-living", 3230, 4.97, 131.47, 653.9], ["bright-robotics", 3440, 2.6, 299.16, 778.1], ["bright-earth-science", 4033, 7.4, 107.65, 796.26], ["esci-us-test", 4669, 11.16, 78.03, 870.81], ["nfc", 4792, 12.63, 71.83, 907.13], ["covid", 5290, 12.18, 82.42, 1004.05], ["bright-aops", 5427, 8.91, 114.19, 1017.62], ["bright-economics", 5459, 7.13, 148.37, 1058.02], ["bright-psychology", 5603, 8.07, 134.82, 1088.49], ["bright-theoremqa-theorems", 5653, 10.13, 108.76, 1101.25], ["scifact", 5700, 11.49, 93.85, 1078.19], ["bright-theoremqa-questions", 6194, 9.06, 131.25, 1189.03], ["bright-leetcode", 7489, 6.72, 223.17, 1499.46], ["bright-stackoverflow", 8194, 7.89, 205.45, 1621.06], ["wands", 9045, 12.7, 134.04, 1702.78], ["touche", 10621, 17.37, 116.2, 2018.42], ["robust04-full", 14152, 18.69, 142.4, 2661.82], ["robust04", 14178, 18.68, 142.83, 2667.44], ["news", 14542, 18.8, 145.86, 2742.29], ["dl20-doc", 14557, 19.36, 142.73, 2762.77], ["dl19-doc", 14683, 20.89, 133.08, 2779.56], ["trec-ps-2024", 15497, 20.78, 140.76, 2924.84], ["trec-ps-2023", 15674, 20.01, 148.82, 2977.9], ["mldr-en", 16377, 18.43, 169.45, 3122.65]]}, {"id": "qwen4b", "name": "Qwen3-4B (batch 8)", "overall": 5.09, "yMax": 10, "yTicks": [0, 2, 4, 6, 8, 10], "rows": [["signal", 388, 1.45, 37.18, 54.0], ["dl20", 1393, 2.91, 55.89, 162.46], ["dl19", 1427, 2.96, 56.29, 166.89], ["dbpedia", 1500, 2.81, 62.43, 175.52], ["esci-reranking-us", 2057, 3.59, 69.27, 248.66], ["bright-pony", 2352, 3.78, 75.74, 286.43], ["esci-reranking-jp", 2624, 3.51, 90.49, 317.9], ["bright-biology", 3182, 3.84, 103.55, 397.19], ["amazon-c4", 3219, 4.2, 95.74, 402.03], ["bright-robotics", 3285, 2.36, 203.64, 480.26], ["esci-reranking-es", 3456, 4.06, 103.39, 419.38], ["bright-sustainable-living", 3485, 4.15, 108.02, 447.99], ["esci-us-test", 4798, 4.56, 130.46, 595.2], ["bright-earth-science", 4830, 4.61, 139.27, 641.57], ["nfc", 5036, 5.01, 126.72, 634.4], ["bright-aops", 5488, 5.38, 130.28, 700.46], ["covid", 5550, 5.17, 135.47, 699.86], ["bright-economics", 5757, 5.16, 149.34, 770.77], ["bright-theoremqa-theorems", 6061, 4.62, 172.86, 798.62], ["scifact", 6101, 5.33, 145.33, 774.71], ["bright-theoremqa-questions", 6251, 5.27, 154.86, 816.41], ["bright-psychology", 6510, 5.54, 161.96, 897.11], ["bright-leetcode", 7332, 4.71, 219.28, 1031.87], ["bright-stackoverflow", 7999, 5.31, 224.87, 1194.98], ["wands", 9378, 6.3, 208.62, 1313.67], ["touche", 11861, 6.96, 259.59, 1805.49], ["robust04-full", 16896, 8.27, 339.43, 2808.12], ["news", 16921, 8.11, 346.46, 2809.53], ["robust04", 16945, 8.36, 336.19, 2811.99], ["dl20-doc", 18809, 8.63, 383.76, 3311.19], ["dl19-doc", 19316, 8.64, 393.89, 3402.92], ["trec-ps-2024", 20808, 9.36, 404.66, 3788.27], ["trec-ps-2023", 20956, 9.17, 415.7, 3812.36], ["mldr-en", 23132, 9.28, 470.48, 4366.11]]}, {"id": "qwen06", "name": "Qwen3-0.6B (batch 8)", "overall": 1.55, "yMax": 4, "yTicks": [0, 1, 2, 3, 4], "rows": [["signal", 388, 0.51, 30.56, 15.62], ["dl20", 1393, 0.84, 45.93, 38.67], ["dl19", 1427, 0.82, 45.08, 37.14], ["dbpedia", 1500, 0.74, 53.06, 39.1], ["esci-reranking-us", 2057, 0.9, 60.99, 54.66], ["bright-pony", 2352, 0.93, 68.34, 63.34], ["esci-reranking-jp", 2624, 1.03, 69.62, 71.75], ["bright-biology", 3182, 1.12, 80.8, 90.89], ["amazon-c4", 3219, 1.28, 71.55, 91.23], ["bright-robotics", 3285, 1.13, 97.72, 110.62], ["esci-reranking-es", 3456, 1.08, 87.74, 94.5], ["bright-sustainable-living", 3485, 1.24, 83.15, 103.37], ["esci-us-test", 4798, 1.32, 105.33, 139.39], ["bright-earth-science", 4830, 1.45, 105.79, 152.97], ["nfc", 5036, 1.47, 100.7, 147.55], ["bright-aops", 5488, 1.47, 110.89, 162.55], ["covid", 5550, 1.48, 109.49, 162.37], ["bright-economics", 5757, 1.64, 112.64, 184.22], ["bright-theoremqa-theorems", 6061, 1.52, 122.94, 186.98], ["scifact", 6101, 1.49, 122.34, 181.88], ["bright-theoremqa-questions", 6251, 1.57, 121.9, 191.06], ["bright-psychology", 6510, 1.66, 129.57, 214.99], ["bright-leetcode", 7332, 1.76, 141.41, 249.29], ["bright-stackoverflow", 7999, 1.95, 153.28, 299.47], ["wands", 9378, 1.94, 168.2, 327.06], ["touche", 11861, 2.26, 206.51, 466.85], ["robust04-full", 16896, 2.83, 267.97, 757.39], ["news", 16921, 2.76, 276.05, 762.52], ["robust04", 16945, 2.81, 271.89, 762.92], ["dl20-doc", 18809, 3.04, 301.66, 918.19], ["dl19-doc", 19316, 3.04, 308.79, 939.31], ["trec-ps-2024", 20808, 3.26, 327.74, 1067.22], ["trec-ps-2023", 20956, 3.21, 336.27, 1078.48], ["mldr-en", 23132, 3.49, 358.89, 1251.08]]}]}</script>
@@ -6680,10 +6640,10 @@
     })();
   </script>
 
-  <p data-rv="543714-543946">Longer contexts push speedups past 20× on the Gemma models and over 8× on Qwen3-4B (<a href="#fig5">Figure 9</a>). Only the 0.6B model slips
+  <p data-rv="541252-541484">Longer contexts push speedups past 20× on the Gemma models and over 8× on Qwen3-4B (<a href="#fig5">Figure 9</a>). Only the 0.6B model slips
     below break-even under a few hundred tokens, where a full forward pass is already fast.</p>
 
-  <p data-rv="543957-544383">We also compress stored <em>memory states</em> losslessly by ~25% with SplitZip,<sup class="c"><a
+  <p data-rv="541495-541921">We also compress stored <em>memory states</em> losslessly by ~25% with SplitZip,<sup class="c"><a
         href="#r19">19</a></sup> decompressing directly on the GPU with bit-identical outputs. On bandwidth-bound 128K
     benchmarks, this cuts cold RAID loading latency by up to 1.34&times; on Qwen3-4B (570.4
       &rarr; 426.6 ms/query at batch 4 on Loong financial reports) and 1.14&ndash;1.17&times;
@@ -6712,12 +6672,12 @@
     })();
   </script>
 
-  <h2 class="sec" id="train" data-rv="545213-545228">Training recipe</h2>
+  <h2 class="sec" id="train" data-rv="542751-542766">Training recipe</h2>
 
-  <p data-rv="545240-546286">Standard language models are trained with full attention over the whole prompt, so they break down if documents are suddenly encoded separately. On an off-the-shelf 0.6B reranker, switching from joint encoding to block attention drops nDCG@10 from 66.13 to 60.94, worse than ignoring the documents and scoring with the query alone (62.93). To train models that work with separately encoded blocks without losing accuracy, we use two steps. First, in&nbsp;<em>modular memory adaptation</em>, we train the block-attention model to match the predictions of a larger full-attention teacher. We use a technique we call&nbsp;<em>multi-query training</em>&nbsp;that reuses each document pass across several questions. This is especially important for decision models trained on long contexts because the model needs to process a very long context to get a single token of supervision. This technique cuts training time by roughly <strong>2×</strong>. Finally, when a decision model needs training, we run standard task fine-tuning under block attention.</p>
+  <p data-rv="542778-543824">Standard language models are trained with full attention over the whole prompt, so they break down if documents are suddenly encoded separately. On an off-the-shelf 0.6B reranker, switching from joint encoding to block attention drops nDCG@10 from 66.13 to 60.94, worse than ignoring the documents and scoring with the query alone (62.93). To train models that work with separately encoded blocks without losing accuracy, we use two steps. First, in&nbsp;<em>modular memory adaptation</em>, we train the block-attention model to match the predictions of a larger full-attention teacher. We use a technique we call&nbsp;<em>multi-query training</em>&nbsp;that reuses each document pass across several questions. This is especially important for decision models trained on long contexts because the model needs to process a very long context to get a single token of supervision. This technique cuts training time by roughly <strong>2×</strong>. Finally, when a decision model needs training, we run standard task fine-tuning under block attention.</p>
 
   <details class="sec-details" id="train-details">
-    <summary data-rv="546356-546780">
+    <summary data-rv="543894-544318">
       <svg class="sec-chev" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
           stroke-linejoin="round" />
@@ -6765,9 +6725,9 @@
     }
   </style>
 
-  <h3 id="adaptation" data-rv="547543-547576">Step 1. Modular memory adaptation</h3>
+  <h3 id="adaptation" data-rv="545081-545114">Step 1. Modular memory adaptation</h3>
 
-  <p data-rv="547588-548265">We begin with a short distillation step that teaches a pretrained model to reason across independently encoded documents (<a href="#fig-adapt-distill">Figure 10</a>). Each training example is a <em>document group</em>, meaning a set of related documents paired with one or more questions about them. A larger full-attention teacher from the same model family (Qwen3-32B for Qwen3-4B, and Gemma 4 31B-it for Gemma 4 E2B, E4B, and 12B) reads the documents and question together with standard causal attention, while the student reads the documents independently with block attention. We minimize forward KL divergence over the teacher’s top-100 logits on the answer tokens.&nbsp;</p>
+  <p data-rv="545126-545803">We begin with a short distillation step that teaches a pretrained model to reason across independently encoded documents (<a href="#fig-adapt-distill">Figure 10</a>). Each training example is a <em>document group</em>, meaning a set of related documents paired with one or more questions about them. A larger full-attention teacher from the same model family (Qwen3-32B for Qwen3-4B, and Gemma 4 31B-it for Gemma 4 E2B, E4B, and 12B) reads the documents and question together with standard causal attention, while the student reads the documents independently with block attention. We minimize forward KL divergence over the teacher’s top-100 logits on the answer tokens.&nbsp;</p>
 
   <figure class="tr-fig" id="fig-adapt-distill">
     <div class="tr-viz">
@@ -6848,69 +6808,69 @@
         <text x="514" y="198" text-anchor="middle" font-size="8.2" font-weight="600" fill="var(--brand)">gradients update student</text>
       </svg>
     </div>
-    <figcaption class="rx-cap" data-rv="556186-556521"><strong>Figure 10. Modular memory adaptation via distillation.</strong> A frozen larger teacher reads the documents jointly with standard causal attention, while the student encodes each document independently under block attention. Forward KL divergence over the teacher&rsquo;s top-100 logits on the answer tokens trains the student.</figcaption>
+    <figcaption class="rx-cap" data-rv="553724-554059"><strong>Figure 10. Modular memory adaptation via distillation.</strong> A frozen larger teacher reads the documents jointly with standard causal attention, while the student encodes each document independently under block attention. Forward KL divergence over the teacher&rsquo;s top-100 logits on the answer tokens trains the student.</figcaption>
   </figure>
 
-  <p data-rv="556553-556969"><strong>Training Data.</strong> The adaptation mixture draws from 16 sources totaling roughly 40K document groups and 717K question–answer pairs at context lengths up to 128K tokens. By loss weight, 56% comes from single-token multiple-choice and verification tasks, 26% comes from multi-document generative QA, and 18% comes from document-free general prompts from Magpie so the model retains its general abilities.</p>
+  <p data-rv="554091-554507"><strong>Training Data.</strong> The adaptation mixture draws from 16 sources totaling roughly 40K document groups and 717K question–answer pairs at context lengths up to 128K tokens. By loss weight, 56% comes from single-token multiple-choice and verification tasks, 26% comes from multi-document generative QA, and 18% comes from document-free general prompts from Magpie so the model retains its general abilities.</p>
 
   <details class="more">
-    <summary data-rv="557013-557101">How much of the block-attention gap adaptation closes (and general-capability retention)</summary>
+    <summary data-rv="554551-554639">How much of the block-attention gap adaptation closes (and general-capability retention)</summary>
     <div class="tbl">
       <table>
         <thead>
           <tr>
-            <th data-rv="557195-557200">Model</th>
-            <th class="n" data-rv="557232-557263">Base full-attn<br>(5-bench avg)</th>
-            <th class="n" data-rv="557295-557324">Block before<br>(5-bench avg)</th>
-            <th class="n" data-rv="557356-557384">Block after<br>(5-bench avg)</th>
-            <th class="n" data-rv="557416-557445">MMLU<br>(before &rarr; after)</th>
-            <th class="n" data-rv="557477-557505">ARC<br>(before &rarr; after)</th>
+            <th data-rv="554733-554738">Model</th>
+            <th class="n" data-rv="554770-554801">Base full-attn<br>(5-bench avg)</th>
+            <th class="n" data-rv="554833-554862">Block before<br>(5-bench avg)</th>
+            <th class="n" data-rv="554894-554922">Block after<br>(5-bench avg)</th>
+            <th class="n" data-rv="554954-554983">MMLU<br>(before &rarr; after)</th>
+            <th class="n" data-rv="555015-555043">ARC<br>(before &rarr; after)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-rv="557591-557599">Qwen3-4B</td>
-            <td class="n" data-rv="557631-557637">63.35%</td>
-            <td class="n" data-rv="557669-557675">58.65%</td>
-            <td class="n" data-rv="557707-557730"><strong>65.20%</strong></td>
-            <td class="n" data-rv="557762-557780">57.4% &rarr; 70.2%</td>
-            <td class="n" data-rv="557812-557830">64.7% &rarr; 88.7%</td>
+            <td data-rv="555129-555137">Qwen3-4B</td>
+            <td class="n" data-rv="555169-555175">63.35%</td>
+            <td class="n" data-rv="555207-555213">58.65%</td>
+            <td class="n" data-rv="555245-555268"><strong>65.20%</strong></td>
+            <td class="n" data-rv="555300-555318">57.4% &rarr; 70.2%</td>
+            <td class="n" data-rv="555350-555368">64.7% &rarr; 88.7%</td>
           </tr>
           <tr>
-            <td data-rv="557883-557894">Gemma 4 E2B</td>
-            <td class="n" data-rv="557926-557932">64.00%</td>
-            <td class="n" data-rv="557964-557970">50.12%</td>
-            <td class="n" data-rv="558002-558025"><strong>66.74%</strong></td>
-            <td class="n" data-rv="558057-558075">25.0% &rarr; 46.0%</td>
-            <td class="n" data-rv="558107-558125">22.3% &rarr; 63.7%</td>
+            <td data-rv="555421-555432">Gemma 4 E2B</td>
+            <td class="n" data-rv="555464-555470">64.00%</td>
+            <td class="n" data-rv="555502-555508">50.12%</td>
+            <td class="n" data-rv="555540-555563"><strong>66.74%</strong></td>
+            <td class="n" data-rv="555595-555613">25.0% &rarr; 46.0%</td>
+            <td class="n" data-rv="555645-555663">22.3% &rarr; 63.7%</td>
           </tr>
           <tr>
-            <td data-rv="558178-558189">Gemma 4 E4B</td>
-            <td class="n" data-rv="558221-558227">72.34%</td>
-            <td class="n" data-rv="558259-558265">62.66%</td>
-            <td class="n" data-rv="558297-558320"><strong>69.98%</strong></td>
+            <td data-rv="555716-555727">Gemma 4 E4B</td>
+            <td class="n" data-rv="555759-555765">72.34%</td>
+            <td class="n" data-rv="555797-555803">62.66%</td>
+            <td class="n" data-rv="555835-555858"><strong>69.98%</strong></td>
             <td class="n">&ndash;</td>
             <td class="n">&ndash;</td>
           </tr>
           <tr>
-            <td data-rv="558451-558462">Gemma 4 12B</td>
-            <td class="n" data-rv="558494-558500">78.79%</td>
-            <td class="n" data-rv="558532-558538">66.81%</td>
-            <td class="n" data-rv="558570-558593"><strong>75.79%</strong></td>
+            <td data-rv="555989-556000">Gemma 4 12B</td>
+            <td class="n" data-rv="556032-556038">78.79%</td>
+            <td class="n" data-rv="556070-556076">66.81%</td>
+            <td class="n" data-rv="556108-556131"><strong>75.79%</strong></td>
             <td class="n">&ndash;</td>
             <td class="n">&ndash;</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p data-rv="558743-559121">Macro-averaged accuracy across the exact five benchmarks in <a href="#fig-pareto">Figure 5</a>. Adaptation recovers 75% to over 100% of the drop between full attention and unadapted block attention, while raising MMLU and ARC accuracy on the two models evaluated (n = 500 for MMLU and n = 300 for ARC). Gemma 4 E4B and Gemma 4 12B were not exported or evaluated on MMLU and ARC.</p>
+    <p data-rv="556281-556659">Macro-averaged accuracy across the exact five benchmarks in <a href="#fig-pareto">Figure 5</a>. Adaptation recovers 75% to over 100% of the drop between full attention and unadapted block attention, while raising MMLU and ARC accuracy on the two models evaluated (n = 500 for MMLU and n = 300 for ARC). Gemma 4 E4B and Gemma 4 12B were not exported or evaluated on MMLU and ARC.</p>
   </details>
 
-  <h4 id="grouped" data-rv="559159-559179">Multi-query training</h4>
+  <h4 id="grouped" data-rv="556697-556717">Multi-query training</h4>
 
-  <p data-rv="559191-559880">Training decision models on long contexts creates a sharp supervision bottleneck that does not appear in standard language model training, where every token in the prompt contributes to the loss. Here, adaptation loss is computed only on the answer tokens, which are often a single option letter or a short phrase. When training on one question per example, the student spends almost all of its compute encoding a very long document context just to receive a few tokens of supervision at the end. Generating distillation targets from the larger full-attention teacher hits the same wall, forcing the teacher to process a very long context over and over just to produce a few answer tokens.</p>
+  <p data-rv="556729-557418">Training decision models on long contexts creates a sharp supervision bottleneck that does not appear in standard language model training, where every token in the prompt contributes to the loss. Here, adaptation loss is computed only on the answer tokens, which are often a single option letter or a short phrase. When training on one question per example, the student spends almost all of its compute encoding a very long document context just to receive a few tokens of supervision at the end. Generating distillation targets from the larger full-attention teacher hits the same wall, forcing the teacher to process a very long context over and over just to produce a few answer tokens.</p>
 
-  <p data-rv="559891-560268">To address this inside modular memory adaptation, we use <em>multi-query training</em>, pairing each document group with many questions. Since we put the questions after document groups, we can reuse the document KV caches for all the questions (<a href="#fig-multiq-diagram">Figure 11</a>). Then gradients from every answer token flow back into the shared document processing.</p>
+  <p data-rv="557429-557806">To address this inside modular memory adaptation, we use <em>multi-query training</em>, pairing each document group with many questions. Since we put the questions after document groups, we can reuse the document KV caches for all the questions (<a href="#fig-multiq-diagram">Figure 11</a>). Then gradients from every answer token flow back into the shared document processing.</p>
 
   <figure class="tr-fig" id="fig-multiq-diagram">
     <div class="tr-viz">
@@ -7056,18 +7016,18 @@
         <text x="572" y="218.5" font-size="8" fill="var(--ink-2)">Q self</text>
       </svg>
     </div>
-    <figcaption class="rx-cap" data-rv="572924-573399"><strong>Figure 11. Multi-query training inside modular memory adaptation.</strong> On the left, a shared group of independently encoded documents is processed once and reused across multiple isolated question&ndash;answer branches in the same forward pass, while gradients from every answer flow back to update the shared document states. On the right, the block attention mask lets each question attend to all documents and its own tokens with zero cross-question attention.</figcaption>
+    <figcaption class="rx-cap" data-rv="570462-570937"><strong>Figure 11. Multi-query training inside modular memory adaptation.</strong> On the left, a shared group of independently encoded documents is processed once and reused across multiple isolated question&ndash;answer branches in the same forward pass, while gradients from every answer flow back to update the shared document states. On the right, the block attention mask lets each question attend to all documents and its own tokens with zero cross-question attention.</figcaption>
   </figure>
 
-  <p data-rv="573431-573483">This design brings efficiency gains on three fronts.</p>
+  <p data-rv="570969-571021">This design brings efficiency gains on three fronts.</p>
 
   <ol>
-    <li data-rv="573504-573704"><strong>Faster student training.</strong> Encoding each document group once and supervising many questions in the same forward pass multiplies the answer supervision the student receives per GPU hour.</li>
-    <li data-rv="573718-574044"><strong>Faster teacher supervision.</strong> Generating supervision from the teacher is much faster per token as well, since the teacher can cache each document group and run only the question and answer pairs on top of it. Across our document tasks, 96% to 98% of teacher prompt tokens came straight from the prefix KV cache.</li>
-    <li data-rv="574058-574528"><strong>Cheaper question generation.</strong> Generating the questions themselves becomes cheap because the question generator also caches the document group and spends its compute mainly on generating questions. On our long-context datasets, reusing the shared document prefix gave 64% to 74% prompt-cache hits across the 3 to 4 batched writing calls per group, letting us generate 467K questions across 16K long document groups for under $250 in total using GPT6-Luna.</li>
+    <li data-rv="571042-571242"><strong>Faster student training.</strong> Encoding each document group once and supervising many questions in the same forward pass multiplies the answer supervision the student receives per GPU hour.</li>
+    <li data-rv="571256-571582"><strong>Faster teacher supervision.</strong> Generating supervision from the teacher is much faster per token as well, since the teacher can cache each document group and run only the question and answer pairs on top of it. Across our document tasks, 96% to 98% of teacher prompt tokens came straight from the prefix KV cache.</li>
+    <li data-rv="571596-572066"><strong>Cheaper question generation.</strong> Generating the questions themselves becomes cheap because the question generator also caches the document group and spends its compute mainly on generating questions. On our long-context datasets, reusing the shared document prefix gave 64% to 74% prompt-cache hits across the 3 to 4 batched writing calls per group, letting us generate 467K questions across 16K long document groups for under $250 in total using GPT6-Luna.</li>
   </ol>
 
-  <p data-rv="574548-575612"><strong>Empirical results.</strong> We trained Qwen3-4B on 128K context windows once with multi-query training and once with standard single-query training. Multi-query training adds only 18% to step time while it has <strong>18&times; more questions</strong> in each step compared to standard training. As a result, it supervises <strong>26&times; more answer tokens</strong> per GPU-second (284 supervised tokens/s vs. 11 supervised tokens/s). Across the five multiple-choice benchmarks from <a href="#fig-pareto">Figure 5</a>, multi-query reaches its peak average accuracy (66.7%) in 8.1 hours versus 15.5 hours for single-question training (66.5%), a <strong>1.9&times; wall-clock speedup</strong> (<a href="#fig-multiq">Figure 12</a>). For a fair compute comparison in <a href="#fig-multiq">Figure 12</a>, the full-attention baseline also uses multi-query training. Combining the 2&times; multi-query training speedup with 2&times; faster block attention computation vs. full attention adds up to roughly <strong>4&times;</strong> overall training efficiency.</p>
+  <p data-rv="572086-573150"><strong>Empirical results.</strong> We trained Qwen3-4B on 128K context windows once with multi-query training and once with standard single-query training. Multi-query training adds only 18% to step time while it has <strong>18&times; more questions</strong> in each step compared to standard training. As a result, it supervises <strong>26&times; more answer tokens</strong> per GPU-second (284 supervised tokens/s vs. 11 supervised tokens/s). Across the five multiple-choice benchmarks from <a href="#fig-pareto">Figure 5</a>, multi-query reaches its peak average accuracy (66.7%) in 8.1 hours versus 15.5 hours for single-question training (66.5%), a <strong>1.9&times; wall-clock speedup</strong> (<a href="#fig-multiq">Figure 12</a>). For a fair compute comparison in <a href="#fig-multiq">Figure 12</a>, the full-attention baseline also uses multi-query training. Combining the 2&times; multi-query training speedup with 2&times; faster block attention computation vs. full attention adds up to roughly <strong>4&times;</strong> overall training efficiency.</p>
 
   <style id="mq-style">
     .mq-fig {
@@ -7108,24 +7068,24 @@
   </style>
 
   <figure class="mq-fig" id="fig-multiq">
-    <div class="rx-legend" data-rv="576421-577094">
+    <div class="rx-legend" data-rv="573959-574632">
       <span class="leg-sdm"><svg width="18" height="10"><line x1="1" y1="5" x2="17" y2="5" stroke="var(--brand)" stroke-width="2.2" /><circle cx="9" cy="5" r="3" fill="var(--brand)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="0.8" /></svg>SDM (multi-query)</span>
       <span><svg width="18" height="10"><line x1="1" y1="5" x2="17" y2="5" stroke="var(--accent)" stroke-width="2" /><circle cx="9" cy="5" r="2.8" fill="var(--accent)" stroke="var(--plt-mark, #1a1a1a)" stroke-width="0.8" /></svg>SDM (single-query)</span>
       <span><svg width="12" height="10"><rect x="1" y="2" width="10" height="6" rx="2" fill="var(--muted)" /></svg>Standard (multi-query)</span>
     </div>
     <div class="mq-panels">
       <div class="mq-panel">
-        <h4 data-rv="577170-577208">5-benchmark accuracy vs. training time</h4>
+        <h4 data-rv="574708-574746">5-benchmark accuracy vs. training time</h4>
         <svg id="mq-curve" viewBox="0 0 310 218" role="img"
           aria-label="5-benchmark average accuracy against pure training hours on one H200 for Qwen3-4B. SDM multi-query reaches its peak of 66.7% in 8.1 hours, while SDM single-query takes 15.5 hours to reach 66.5%, a 1.9x speedup."></svg>
       </div>
       <div class="mq-panel">
-        <h4 data-rv="577569-577603">Throughput and total training time</h4>
+        <h4 data-rv="575107-575141">Throughput and total training time</h4>
         <svg id="mq-bars" viewBox="0 0 310 218" role="img"
           aria-label="Training efficiency on one H200 for Qwen3-4B. In the top chart, supervised answer tokens per second is 284 (26x) for SDM multi-query, 136 (12.5x) for Standard multi-query, and 11 (1x) for SDM single-query. In the bottom chart, pure 250-update training time is 17.2 hours for SDM single-query, 20.4 hours for SDM multi-query (2.1x faster than Standard), and 42.6 hours for Standard multi-query."></svg>
       </div>
     </div>
-    <figcaption class="rx-cap" data-rv="578147-578670"><strong>Figure 12. Multi-query training speedup on Qwen3-4B.</strong> Measured on 128K contexts using one H200. On the left, average accuracy across the five benchmarks from <a href="#fig-pareto">Figure 5</a> reaches peak performance 1.9× faster with multi-query training (66.7% in 8.1 h vs. 66.5% in 15.5 h). On the right, multi-query training supervises 26× more answer tokens per second, while block attention cuts full 250-update training time by 2.1× compared with standard full-attention training (20.4 h vs. 42.6 h).</figcaption>
+    <figcaption class="rx-cap" data-rv="575685-576208"><strong>Figure 12. Multi-query training speedup on Qwen3-4B.</strong> Measured on 128K contexts using one H200. On the left, average accuracy across the five benchmarks from <a href="#fig-pareto">Figure 5</a> reaches peak performance 1.9× faster with multi-query training (66.7% in 8.1 h vs. 66.5% in 15.5 h). On the right, multi-query training supervises 26× more answer tokens per second, while block attention cuts full 250-update training time by 2.1× compared with standard full-attention training (20.4 h vs. 42.6 h).</figcaption>
   </figure>
 
   <script id="mq-js">
@@ -7231,209 +7191,209 @@
     })();
   </script>
 
-  <p data-rv="585923-586359">Step 1 alone is enough for tasks where the model scores options directly from its language-model head, such as the multiple-choice benchmarks in <a href="#fig-pareto">Figure 5</a> and the Wikipedia navigation race in <a href="#fig-wikirace">Figure 4</a>. When a downstream task also calls for supervised fine-tuning, initializing from an adapted checkpoint gives training a backbone that already knows how to combine isolated documents.</p>
+  <p data-rv="583461-583897">Step 1 alone is enough for tasks where the model scores options directly from its language-model head, such as the multiple-choice benchmarks in <a href="#fig-pareto">Figure 5</a> and the Wikipedia navigation race in <a href="#fig-wikirace">Figure 4</a>. When a downstream task also calls for supervised fine-tuning, initializing from an adapted checkpoint gives training a backbone that already knows how to combine isolated documents.</p>
 
-  <h3 id="task-ft" data-rv="586384-586419">Step 2. Downstream task fine-tuning</h3>
+  <h3 id="task-ft" data-rv="583922-583957">Step 2. Downstream task fine-tuning</h3>
 
-  <p data-rv="586431-586724">For retrieval reranking and contrastive answer selection, we run full fine-tuning across the model backbone under block attention. Every <span class="sdm">SDM</span> run shares the same data and training schedule as its full-attention baseline so that only the document attention mask differs.</p>
+  <p data-rv="583969-584262">For retrieval reranking and contrastive answer selection, we run full fine-tuning across the model backbone under block attention. Every <span class="sdm">SDM</span> run shares the same data and training schedule as its full-attention baseline so that only the document attention mask differs.</p>
 
-  <h4 id="stage12" data-rv="586749-586784">Reranking (E2Rank, Stages I and II)</h4>
+  <h4 id="stage12" data-rv="584287-584322">Reranking (E2Rank, Stages I and II)</h4>
 
-  <p data-rv="586796-587301">Our rerankers skip modular memory adaptation and follow the two-stage E2Rank recipe directly from pretrained weights,<sup class="c"><a href="#r4">4</a></sup> taking the model&rsquo;s normalized final hidden state as an embedding with no extra scoring head. Stage I builds a standard embedding model by training queries and documents separately with a contrastive loss. Stage II then places up to 16 candidate documents into the query prompt and trains the model to reproduce a reference ranking over them.</p>
+  <p data-rv="584334-584839">Our rerankers skip modular memory adaptation and follow the two-stage E2Rank recipe directly from pretrained weights,<sup class="c"><a href="#r4">4</a></sup> taking the model&rsquo;s normalized final hidden state as an embedding with no extra scoring head. Stage I builds a standard embedding model by training queries and documents separately with a contrastive loss. Stage II then places up to 16 candidate documents into the query prompt and trains the model to reproduce a reference ranking over them.</p>
 
-  <p data-rv="587312-588258">Right after Stage I, the model has never seen candidate documents inside the query prompt, so adding them hurts accuracy. On a 31-dataset held-out split for Gemma 4 E2B, adding candidate documents drops nDCG@10 from 50.40 to 47.45 under <span class="sdm">SDM</span> reading and from 50.76 to 45.67 under E2Rank. Stage II teaches the model to use those candidates, lifting those scores to 52.34 and 54.77 respectively. For Gemma 4 E2B, Gemma 3 4B, and Qwen3-4B, both <span class="sdm">SDM</span> and E2Rank branch from the same Stage I checkpoint with identical data and schedules (for Qwen3-0.6B, we compare against the released E2Rank-0.6B checkpoint). Because each candidate&rsquo;s own embedding is always computed independently, the only difference between the two runs is whether documents inside the query prompt attend to one another. Dropping cross-document attention also makes Stage II training 2.0&times; to 2.5&times; faster per step.</p>
+  <p data-rv="584850-585796">Right after Stage I, the model has never seen candidate documents inside the query prompt, so adding them hurts accuracy. On a 31-dataset held-out split for Gemma 4 E2B, adding candidate documents drops nDCG@10 from 50.40 to 47.45 under <span class="sdm">SDM</span> reading and from 50.76 to 45.67 under E2Rank. Stage II teaches the model to use those candidates, lifting those scores to 52.34 and 54.77 respectively. For Gemma 4 E2B, Gemma 3 4B, and Qwen3-4B, both <span class="sdm">SDM</span> and E2Rank branch from the same Stage I checkpoint with identical data and schedules (for Qwen3-0.6B, we compare against the released E2Rank-0.6B checkpoint). Because each candidate&rsquo;s own embedding is always computed independently, the only difference between the two runs is whether documents inside the query prompt attend to one another. Dropping cross-document attention also makes Stage II training 2.0&times; to 2.5&times; faster per step.</p>
 
-  <h4 id="clm-train" data-rv="588285-588324">Answer selection (CLM, Stages I and II)</h4>
+  <h4 id="clm-train" data-rv="585823-585862">Answer selection (CLM, Stages I and II)</h4>
 
-  <p data-rv="588336-588753">Our contrastive answer selectors follow the two-stage CLM recipe,<sup class="c"><a href="#r13">13</a></sup> trained on Nemotron DQA question&ndash;answer pairs split evenly between question-only prompts and prompts with BM25-retrieved documents. Stage I learns broad alignment using in-batch negatives, and Stage II fine-tunes with ten hard negatives per question, which drives most of the gains on difficult choices.</p>
+  <p data-rv="585874-586291">Our contrastive answer selectors follow the two-stage CLM recipe,<sup class="c"><a href="#r13">13</a></sup> trained on Nemotron DQA question&ndash;answer pairs split evenly between question-only prompts and prompts with BM25-retrieved documents. Stage I learns broad alignment using in-batch negatives, and Stage II fine-tunes with ten hard negatives per question, which drives most of the gains on difficult choices.</p>
 
-  <p data-rv="588764-589651">Unlike the original CLM setup, we train the language model backbone instead of keeping it frozen. When retrieved documents are in the prompt, a frozen Qwen3-0.6B backbone falls well behind a trained one, and unfreezing the backbone lets an <span class="sdm">SDM</span> adjust to isolated documents. Specific to CLM Stage I (unlike modular memory adaptation, which updates all transformer layers from the start), we unfreeze the model in phases to keep early training stable, beginning with the projection heads, then opening the attention layers and first four blocks before training the full model. On Qwen3-0.6B initialized from an adapted checkpoint, we skip that intermediate four-block phase and unfreeze the full backbone right after the heads-only warmup. Initializing from an adapted checkpoint consistently improves over starting from pretrained weights across all three models.</p>
+  <p data-rv="586302-587189">Unlike the original CLM setup, we train the language model backbone instead of keeping it frozen. When retrieved documents are in the prompt, a frozen Qwen3-0.6B backbone falls well behind a trained one, and unfreezing the backbone lets an <span class="sdm">SDM</span> adjust to isolated documents. Specific to CLM Stage I (unlike modular memory adaptation, which updates all transformer layers from the start), we unfreeze the model in phases to keep early training stable, beginning with the projection heads, then opening the attention layers and first four blocks before training the full model. On Qwen3-0.6B initialized from an adapted checkpoint, we skip that intermediate four-block phase and unfreeze the full backbone right after the heads-only warmup. Initializing from an adapted checkpoint consistently improves over starting from pretrained weights across all three models.</p>
 
   <details class="more">
-    <summary data-rv="589695-589759">Frozen backbone, full fine-tuning, and modular memory adaptation</summary>
+    <summary data-rv="587233-587297">Frozen backbone, full fine-tuning, and modular memory adaptation</summary>
     <div class="tbl">
       <table>
         <thead>
           <tr>
-            <th data-rv="589853-589867">Training setup</th>
-            <th class="n" data-rv="589899-589912">Question only</th>
-            <th class="n" data-rv="589944-589959">Question + docs</th>
+            <th data-rv="587391-587405">Training setup</th>
+            <th class="n" data-rv="587437-587450">Question only</th>
+            <th class="n" data-rv="587482-587497">Question + docs</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td colspan="3" style="padding-top:10px;font-weight:600;color:var(--ink);background:var(--panel);" data-rv="590140-590265">
+            <td colspan="3" style="padding-top:10px;font-weight:600;color:var(--ink);background:var(--panel);" data-rv="587678-587803">
               Qwen3-0.6B <span style="font-weight:400;color:var(--muted);">(top-3 passages, frozen-backbone ablation)</span></td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="590345-590377">Frozen backbone, no RAG training</td>
-            <td class="n" data-rv="590409-590415">60.05%</td>
-            <td class="n" data-rv="590447-590453">56.20%</td>
+            <td style="padding-left:16px;" data-rv="587883-587915">Frozen backbone, no RAG training</td>
+            <td class="n" data-rv="587947-587953">60.05%</td>
+            <td class="n" data-rv="587985-587991">56.20%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="590533-590566">Frozen backbone, 50% RAG training</td>
-            <td class="n" data-rv="590598-590604">59.40%</td>
-            <td class="n" data-rv="590636-590642">59.80%</td>
+            <td style="padding-left:16px;" data-rv="588071-588104">Frozen backbone, 50% RAG training</td>
+            <td class="n" data-rv="588136-588142">59.40%</td>
+            <td class="n" data-rv="588174-588180">59.80%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="590722-590769"><span class="sdm">SDM</span>, from base weights</td>
-            <td class="n" data-rv="590801-590807">69.85%</td>
-            <td class="n" data-rv="590839-590845">76.95%</td>
+            <td style="padding-left:16px;" data-rv="588260-588307"><span class="sdm">SDM</span>, from base weights</td>
+            <td class="n" data-rv="588339-588345">69.85%</td>
+            <td class="n" data-rv="588377-588383">76.95%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="590925-591003"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
-            <td class="n" data-rv="591035-591041">70.30%</td>
-            <td class="n" data-rv="591073-591096"><strong>77.30%</strong></td>
+            <td style="padding-left:16px;" data-rv="588463-588541"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
+            <td class="n" data-rv="588573-588579">70.30%</td>
+            <td class="n" data-rv="588611-588634"><strong>77.30%</strong></td>
           </tr>
           <tr style="color:var(--muted);">
-            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="591239-591296"><em>CLM, trained backbone (full-attention reference)</em></td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="591372-591378">70.40%</td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="591454-591460">76.95%</td>
+            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="588777-588834"><em>CLM, trained backbone (full-attention reference)</em></td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="588910-588916">70.40%</td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="588992-588998">76.95%</td>
           </tr>
           <tr>
             <td colspan="3"
-              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="591657-591758">
+              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="589195-589296">
               Qwen3-0.6B <span style="font-weight:400;color:var(--muted);">(3 full documents)</span></td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="591838-591885"><span class="sdm">SDM</span>, from base weights</td>
-            <td class="n" data-rv="591917-591923">70.60%</td>
-            <td class="n" data-rv="591955-591961">77.35%</td>
+            <td style="padding-left:16px;" data-rv="589376-589423"><span class="sdm">SDM</span>, from base weights</td>
+            <td class="n" data-rv="589455-589461">70.60%</td>
+            <td class="n" data-rv="589493-589499">77.35%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="592041-592119"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
-            <td class="n" data-rv="592151-592157">70.60%</td>
-            <td class="n" data-rv="592189-592212"><strong>77.45%</strong></td>
+            <td style="padding-left:16px;" data-rv="589579-589657"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
+            <td class="n" data-rv="589689-589695">70.60%</td>
+            <td class="n" data-rv="589727-589750"><strong>77.45%</strong></td>
           </tr>
           <tr style="color:var(--muted);">
-            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="592355-592412"><em>CLM, trained backbone (full-attention reference)</em></td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="592488-592494">70.55%</td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="592570-592602"><em><strong>77.45%</strong></em></td>
+            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="589893-589950"><em>CLM, trained backbone (full-attention reference)</em></td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="590026-590032">70.55%</td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="590108-590140"><em><strong>77.45%</strong></em></td>
           </tr>
           <tr>
             <td colspan="3"
-              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="592799-592898">
+              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="590337-590436">
               Qwen3-4B <span style="font-weight:400;color:var(--muted);">(3 full documents)</span></td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="592978-593025"><span class="sdm">SDM</span>, from base weights</td>
-            <td class="n" data-rv="593057-593063">72.35%</td>
-            <td class="n" data-rv="593095-593101">79.00%</td>
+            <td style="padding-left:16px;" data-rv="590516-590563"><span class="sdm">SDM</span>, from base weights</td>
+            <td class="n" data-rv="590595-590601">72.35%</td>
+            <td class="n" data-rv="590633-590639">79.00%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="593181-593242"><span class="sdm">SDM</span>, after modular memory adaptation</td>
-            <td class="n" data-rv="593274-593280">71.85%</td>
-            <td class="n" data-rv="593312-593318">79.05%</td>
+            <td style="padding-left:16px;" data-rv="590719-590780"><span class="sdm">SDM</span>, after modular memory adaptation</td>
+            <td class="n" data-rv="590812-590818">71.85%</td>
+            <td class="n" data-rv="590850-590856">79.05%</td>
           </tr>
           <tr style="color:var(--muted);">
-            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="593461-593518"><em>CLM, trained backbone (full-attention reference)</em></td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="593594-593600">72.40%</td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="593676-593708"><em><strong>79.60%</strong></em></td>
+            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="590999-591056"><em>CLM, trained backbone (full-attention reference)</em></td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="591132-591138">72.40%</td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="591214-591246"><em><strong>79.60%</strong></em></td>
           </tr>
           <tr>
             <td colspan="3"
-              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="593905-594007">
+              style="padding-top:14px;font-weight:600;color:var(--ink);background:var(--panel);border-top:1.5px solid var(--rule);" data-rv="591443-591545">
               Gemma 4 E2B <span style="font-weight:400;color:var(--muted);">(5 full documents)</span></td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="594087-594134"><span class="sdm">SDM</span>, from base weights</td>
-            <td class="n" data-rv="594166-594172">70.10%</td>
-            <td class="n" data-rv="594204-594210">75.70%</td>
+            <td style="padding-left:16px;" data-rv="591625-591672"><span class="sdm">SDM</span>, from base weights</td>
+            <td class="n" data-rv="591704-591710">70.10%</td>
+            <td class="n" data-rv="591742-591748">75.70%</td>
           </tr>
           <tr>
-            <td style="padding-left:16px;" data-rv="594290-594368"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
-            <td class="n" data-rv="594400-594406">70.30%</td>
-            <td class="n" data-rv="594438-594461"><strong>76.35%</strong></td>
+            <td style="padding-left:16px;" data-rv="591828-591906"><strong><span class="sdm">SDM</span>, after modular memory adaptation</strong></td>
+            <td class="n" data-rv="591938-591944">70.30%</td>
+            <td class="n" data-rv="591976-591999"><strong>76.35%</strong></td>
           </tr>
           <tr style="color:var(--muted);">
-            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="594604-594661"><em>CLM, trained backbone (full-attention reference)</em></td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="594737-594743">70.45%</td>
-            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="594819-594825">75.70%</td>
+            <td style="padding-left:16px;border-top:1px dashed var(--muted);" data-rv="592142-592199"><em>CLM, trained backbone (full-attention reference)</em></td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="592275-592281">70.45%</td>
+            <td class="n" style="border-top:1px dashed var(--muted);" data-rv="592357-592363">75.70%</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p data-rv="594897-595294">Held-out accuracy on 2,000 reserved Nemotron questions (11 choices each). Bold marks the highest accuracy within each block, and CLM is separated below each dashed line as the full-attention reference. <a href="#fig-clm">Figure 6</a> evaluates the same full-document Qwen checkpoints through the timed SSD serving path, where precision differences shift accuracy by at most 0.15 percentage points.</p>
+    <p data-rv="592435-592832">Held-out accuracy on 2,000 reserved Nemotron questions (11 choices each). Bold marks the highest accuracy within each block, and CLM is separated below each dashed line as the full-attention reference. <a href="#fig-clm">Figure 6</a> evaluates the same full-document Qwen checkpoints through the timed SSD serving path, where precision differences shift accuracy by at most 0.15 percentage points.</p>
   </details>
     </div>
   </details>
 
-  <h2 class="sec" id="conclusion" data-rv="595371-595405">Conclusion &amp; Future Directions</h2>
+  <h2 class="sec" id="conclusion" data-rv="592909-592943">Conclusion &amp; Future Directions</h2>
 
-  <p data-rv="595417-595799">Much of the information that language models process at inference time is already available long before a query arrives. <span class="sdm">SDMs</span> illustrate how we can exploit this asymmetry by moving a substantial fraction of computation offline. This raises a broader question: <em>how far can we push the separation between acquiring information and reasoning about it?</em></p>
+  <p data-rv="592955-593337">Much of the information that language models process at inference time is already available long before a query arrives. <span class="sdm">SDMs</span> illustrate how we can exploit this asymmetry by moving a substantial fraction of computation offline. This raises a broader question: <em>how far can we push the separation between acquiring information and reasoning about it?</em></p>
 
-  <p data-rv="595810-596272">Could websites precompute memory states for their pages and make them available to visiting agents for faster navigation? Could a warehouse robot, which repeatedly navigates the same aisles, encode its surroundings in advance and combine this cached knowledge with real-time observations to make faster decisions? Exploring how reusable knowledge can be represented and leveraged across different decision-making domains is an exciting direction for future work.</p>
+  <p data-rv="593348-593810">Could websites precompute memory states for their pages and make them available to visiting agents for faster navigation? Could a warehouse robot, which repeatedly navigates the same aisles, encode its surroundings in advance and combine this cached knowledge with real-time observations to make faster decisions? Exploring how reusable knowledge can be represented and leveraged across different decision-making domains is an exciting direction for future work.</p>
 
-  <h2 class="sec" data-rv="596296-596305">Footnotes</h2>
+  <h2 class="sec" data-rv="593834-593843">Footnotes</h2>
   <ol class="refs" type="a">
-    <li id="fn1" data-rv="596357-596431"><em>Memory states</em> are the per-layer key and value vectors (KV cache).</li>
-    <li id="fn3" data-rv="596454-596524">The <em>E</em> in E2B and E4B refers to the effective parameter count.</li>
-    <li id="fn2" data-rv="596547-596735"><code>nDCG@10</code> is the standard metric for ranking quality. It scores how well the top 10 retrieved
+    <li id="fn1" data-rv="593895-593969"><em>Memory states</em> are the per-layer key and value vectors (KV cache).</li>
+    <li id="fn3" data-rv="593992-594062">The <em>E</em> in E2B and E4B refers to the effective parameter count.</li>
+    <li id="fn2" data-rv="594085-594273"><code>nDCG@10</code> is the standard metric for ranking quality. It scores how well the top 10 retrieved
       documents are ordered, giving more weight to relevant documents near the top.</li>
-    <li id="fn4" data-rv="596758-596893"><em>Joint encoding</em> is standard causal attention over the concatenated documents and query. See <a href="#fig3">Figure 3</a>, left.</li>
-    <li id="fn5" data-rv="596916-597306">In production serving, running at batch size 1 leaves GPUs underutilized, so deployments batch requests
+    <li id="fn4" data-rv="594296-594431"><em>Joint encoding</em> is standard causal attention over the concatenated documents and query. See <a href="#fig3">Figure 3</a>, left.</li>
+    <li id="fn5" data-rv="594454-594844">In production serving, running at batch size 1 leaves GPUs underutilized, so deployments batch requests
       until the GPU becomes compute-bound. We time every method against the corresponding baseline (AnyJev, CLM, or E2Rank) at the
       same batch size on one H100 and report batch latency (the full end-to-end time to score a batch), with each chart
       labeling the batch size used.</li>
   </ol>
 
-  <h2 class="sec" data-rv="597339-597349">References</h2>
+  <h2 class="sec" data-rv="594877-594887">References</h2>
   <ol class="refs">
-    <li id="r1" data-rv="597391-597600">H. Roitman. <em>The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs.</em> 2026.
+    <li id="r1" data-rv="594929-595138">H. Roitman. <em>The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMs.</em> 2026.
       <a href="https://arxiv.org/abs/2610.33775" target="_blank" rel="noopener">arXiv:2610.33775</a>
     </li>
-    <li id="r2" data-rv="597622-597824">TypeSafe AI. <em>Introducing System One Models and Jev.</em> 2026. <a
+    <li id="r2" data-rv="595160-595362">TypeSafe AI. <em>Introducing System One Models and Jev.</em> 2026. <a
         href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank"
         rel="noopener">typesafe.ai</a></li>
-    <li id="r3" data-rv="597846-598161">C. K. Reddy, L. Màrquez, F. Valero, N. Rao, H. Zaragoza, S. Bandyopadhyay, A. Biswas, A. Xing, K.
+    <li id="r3" data-rv="595384-595699">C. K. Reddy, L. Màrquez, F. Valero, N. Rao, H. Zaragoza, S. Bandyopadhyay, A. Biswas, A. Xing, K.
       Subbian. <em>Shopping Queries Dataset: A Large-Scale ESCI Benchmark for Improving Product Search.</em> 2022. <a
         href="https://arxiv.org/abs/2206.06588" target="_blank" rel="noopener">arXiv:2206.06588</a></li>
-    <li id="r4" data-rv="598183-598444">Q. Liu, Y. Zhang, M. Li, D. Long, P. Xie, J. Mao. <em>E2Rank: Your Text Embedding Can Also Be an
+    <li id="r4" data-rv="595721-595982">Q. Liu, Y. Zhang, M. Li, D. Long, P. Xie, J. Mao. <em>E2Rank: Your Text Embedding Can Also Be an
         Effective and Efficient Listwise Reranker.</em> 2025. <a href="https://arxiv.org/abs/2510.22733" target="_blank"
         rel="noopener">arXiv:2510.22733</a></li>
-    <li id="r5" data-rv="598466-598675">H. Inan et al. <em>Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations.</em> 2023.
+    <li id="r5" data-rv="596004-596213">H. Inan et al. <em>Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations.</em> 2023.
       <a href="https://arxiv.org/abs/2312.06674" target="_blank" rel="noopener">arXiv:2312.06674</a>
     </li>
-    <li id="r6" data-rv="598697-598883">I. Ong et al. <em>RouteLLM: Learning to Route LLMs with Preference Data.</em> 2024. <a
+    <li id="r6" data-rv="596235-596421">I. Ong et al. <em>RouteLLM: Learning to Route LLMs with Preference Data.</em> 2024. <a
         href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener">arXiv:2406.18665</a></li>
-    <li id="r7" data-rv="598905-599179">M. Chen, A. Reneau, K. Flansburg. <em>Introducing Clef: Our Open-Source Decision Models, and New RL
+    <li id="r7" data-rv="596443-596717">M. Chen, A. Reneau, K. Flansburg. <em>Introducing Clef: Our Open-Source Decision Models, and New RL
         Fine-Tuning Platform.</em> Cloudflare, 2026. <a href="https://blog.cloudflare.com/clef-decision-models"
         target="_blank" rel="noopener">blog.cloudflare.com</a></li>
-    <li id="r8" data-rv="599201-599414">Y. Weng, C. Liu, X. Chen, S. Manoharan. <em>Our Own Jev: Typed Decisions in One Forward Pass.</em>
+    <li id="r8" data-rv="596739-596952">Y. Weng, C. Liu, X. Chen, S. Manoharan. <em>Our Own Jev: Typed Decisions in One Forward Pass.</em>
       PayPal, 2026. <a href="https://arxiv.org/abs/2610.29052" target="_blank" rel="noopener">arXiv:2610.29052</a></li>
-    <li id="r9" data-rv="599436-599624">D. Ma, Y. Wang, T. Lan. <em>Block-Attention for Efficient Prefilling.</em> ICLR 2025. <a
+    <li id="r9" data-rv="596974-597162">D. Ma, Y. Wang, T. Lan. <em>Block-Attention for Efficient Prefilling.</em> ICLR 2025. <a
         href="https://arxiv.org/abs/2409.15355" target="_blank" rel="noopener">arXiv:2409.15355</a></li>
-    <li id="r10" data-rv="599647-599890">S. Lu et al. <em>TurboRAG: Accelerating Retrieval-Augmented Generation with Precomputed KV Caches for
+    <li id="r10" data-rv="597185-597428">S. Lu et al. <em>TurboRAG: Accelerating Retrieval-Augmented Generation with Precomputed KV Caches for
         Chunked Text.</em> EMNLP 2025. <a href="https://arxiv.org/abs/2410.07590" target="_blank"
         rel="noopener">arXiv:2410.07590</a></li>
-    <li id="r11" data-rv="599913-600103">N. Ratner et al. <em>Parallel Context Windows for Large Language Models.</em> ACL 2023. <a
+    <li id="r11" data-rv="597451-597641">N. Ratner et al. <em>Parallel Context Windows for Large Language Models.</em> ACL 2023. <a
         href="https://arxiv.org/abs/2212.10947" target="_blank" rel="noopener">arXiv:2212.10947</a></li>
-    <li id="r12" data-rv="600126-600332">J. Zhang et al. <em>AnyJev Technical Report: Typed Decisions from One Prefill of Any Open LLM.</em>
+    <li id="r12" data-rv="597664-597870">J. Zhang et al. <em>AnyJev Technical Report: Typed Decisions from One Prefill of Any Open LLM.</em>
       2026. <a href="https://arxiv.org/abs/2610.00831" target="_blank" rel="noopener">arXiv:2610.00831</a></li>
-    <li id="r13" data-rv="600355-600600">J. Kwok, H. Kang, T. Suresh, J. Saad-Falcon, M. Pavone, C. Ré, A. Mirhoseini. <em>Contrastive Language
+    <li id="r13" data-rv="597893-598138">J. Kwok, H. Kang, T. Suresh, J. Saad-Falcon, M. Pavone, C. Ré, A. Mirhoseini. <em>Contrastive Language
         Models.</em> 2026. <a href="https://contrastive-lm.notion.site/" target="_blank"
         rel="noopener">contrastive-lm.notion.site</a></li>
-    <li id="r14" data-rv="600623-600854">NVIDIA. <em>Nemotron-CC-v2.1 (High-Quality DQA subset).</em> 2025. <a
+    <li id="r14" data-rv="598161-598392">NVIDIA. <em>Nemotron-CC-v2.1 (High-Quality DQA subset).</em> 2025. <a
         href="https://huggingface.co/datasets/nvidia/Nemotron-CC-v2.1" target="_blank"
         rel="noopener">huggingface.co/datasets/nvidia/Nemotron-CC-v2.1</a></li>
-    <li id="r15" data-rv="600877-601082">P. Lewis et al. <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.</em> NeurIPS
+    <li id="r15" data-rv="598415-598620">P. Lewis et al. <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.</em> NeurIPS
       2020. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv:2005.11401</a></li>
-    <li id="r16" data-rv="601105-601260">Gemma Team. <em>Gemma 3 Technical Report.</em> 2025. <a href="https://arxiv.org/abs/2503.19786"
+    <li id="r16" data-rv="598643-598798">Gemma Team. <em>Gemma 3 Technical Report.</em> 2025. <a href="https://arxiv.org/abs/2503.19786"
         target="_blank" rel="noopener">arXiv:2503.19786</a></li>
-    <li id="r17" data-rv="601283-601519">W. Wu, Y. Wang, G. Xiao, H. Peng, Y. Fu. <em>Retrieval Head Mechanistically Explains Long-Context
+    <li id="r17" data-rv="598821-599057">W. Wu, Y. Wang, G. Xiao, H. Peng, Y. Fu. <em>Retrieval Head Mechanistically Explains Long-Context
         Factuality.</em> ICLR 2025. <a href="https://arxiv.org/abs/2404.15574" target="_blank"
         rel="noopener">arXiv:2404.15574</a></li>
-    <li id="r18" data-rv="601542-601774">G. Xiao et al. <em>DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming
+    <li id="r18" data-rv="599080-599312">G. Xiao et al. <em>DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming
         Heads.</em> ICLR 2025. <a href="https://arxiv.org/abs/2410.10819" target="_blank"
         rel="noopener">arXiv:2410.10819</a></li>
-    <li id="r19" data-rv="601797-602022">Y. Guo, S. Joshi. <em>SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving.</em>
+    <li id="r19" data-rv="599335-599560">Y. Guo, S. Joshi. <em>SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving.</em>
       NeurIPS 2026. <a href="https://arxiv.org/abs/2605.01708" target="_blank"
         rel="noopener">arXiv:2605.01708</a></li>
   </ol>
 
-  <h2 class="sec" id="citation" data-rv="602069-602077">Citation</h2>
+  <h2 class="sec" id="citation" data-rv="599607-599615">Citation</h2>
   <div class="bibtex-box">
-    <div class="bibtex-head" data-rv="602139-602283">
+    <div class="bibtex-head" data-rv="599677-599821">
       <span>BibTeX</span>
       <button class="bibtex-copy" id="bibtex-copy" type="button" aria-label="Copy BibTeX citation">Copy</button>
     </div>
@@ -8473,4 +8433,5 @@
 
 
 
-<script src="review.js?v=5abb745d" data-version="1c669a359c80"></script>
+<script src="migrate.js?v=775098b6"></script>
+<script src="review.js?v=8e9559d2" data-version="2e2af27daaca"></script>

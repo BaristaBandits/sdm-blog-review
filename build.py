@@ -1,5 +1,8 @@
 """Build index.html from original.html: tag each text block with its source range and add the review layer."""
+import difflib
 import hashlib
+import json
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -46,18 +49,37 @@ class Blocks(HTMLParser):
             self.stack[-1]["text"] = True
 
 
+def utf16_range(src, start, end):
+    # JavaScript string offsets count UTF-16 units
+    return "-".join(str(len(src[:i].encode("utf-16-le")) // 2) for i in (start, end))
+
+
+def version_of(src):
+    return hashlib.sha256(src.encode()).hexdigest()[:12]
+
+
+def write_migration(old, new):
+    """Map unchanged blocks from the previous post so reviews started on it carry over."""
+    a, b = sorted(Blocks(old).found), sorted(Blocks(new).found)
+    sm = difflib.SequenceMatcher(None, [old[i:j] for i, j in a], [new[i:j] for i, j in b], autojunk=False)
+    ranges = {utf16_range(old, *a[m.a + k]): utf16_range(new, *b[m.b + k]) for m in sm.get_matching_blocks() for k in range(m.size)}
+    data = json.dumps({"version": version_of(old), "map": ranges})
+    (HERE / "migrate.js").write_text(f"window.RVW_PREVIOUS = {data};\n")
+    print("carried over", len(ranges), "of", len(a), "blocks")
+
+
 def main():
     src = (HERE / "original.html").read_text(encoding="utf8")
     assert "\r" not in src
-    version = hashlib.sha256(src.encode()).hexdigest()[:12]
+    version = version_of(src)
+    if len(sys.argv) > 1:
+        write_migration(Path(sys.argv[1]).read_text(encoding="utf8"), src)
     out = src
     for start, end in sorted(Blocks(src).found, reverse=True):
-        # JavaScript string offsets count UTF-16 units
-        a, b = (len(src[:i].encode("utf-16-le")) // 2 for i in (start, end))
-        out = out[: start - 1] + f' data-rv="{a}-{b}">' + out[start:]
-    js, css = (hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:8] for f in ("review.js", "review.css"))
+        out = out[: start - 1] + f' data-rv="{utf16_range(src, start, end)}">' + out[start:]
+    js, css, mig = (hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:8] for f in ("review.js", "review.css", "migrate.js"))
     out = out.replace("<title>", f'<link rel="stylesheet" href="review.css?v={css}">\n<title>', 1)
-    out += f'\n<script src="review.js?v={js}" data-version="{version}"></script>\n'
+    out += f'\n<script src="migrate.js?v={mig}"></script>\n<script src="review.js?v={js}" data-version="{version}"></script>\n'
     (HERE / "index.html").write_text(out, encoding="utf8")
     print(version, out.count("data-rv="), "blocks")
 

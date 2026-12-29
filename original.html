@@ -4802,25 +4802,6 @@
             across rotations</text>
         </svg>
       </div>
-
-      <div class="mech-steps">
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">1</span>Prompt &amp; logit readout</div>
-          <p>Present the evidence, question, and <em>K</em> lettered choices ending in <code>Answer:</code>, then
-            read
-            the LM head&rsquo;s next-token probabilities on <code>{A, B, …}</code>.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">2</span>Cyclic option rotations</div>
-          <p>Run all <em>K</em> cyclic orderings of the options as parallel branches continuing from the same shared
-            evidence and question in one forward pass.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">3</span>Taking the average</div>
-          <p>Map each branch’s log-probabilities back to the canonical options and average them to cancel
-            letter-position bias.</p>
-        </div>
-      </div>
     </div>
   </details>
 
@@ -5149,27 +5130,6 @@
           <text x="542" y="186" text-anchor="middle" font-size="8.8" fill="var(--muted)">are reranked as well</text>
         </svg>
       </div>
-
-      <div class="mech-steps">
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">1</span>Reuse doc embeddings</div>
-          <p>First-stage dense retrieval already embeds each document independently as <strong>e<sub>d</sub></strong>
-            (L2-normalized hidden state at <code>[EOS]</code>).</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">2</span>Embed listwise prompt</div>
-          <p>Pack the top-<em>N</em> candidates and the query into one prompt (like pseudo-relevance feedback) and take
-            the final hidden state at <code>[EOS]</code> as <strong>e<sub>prompt</sub></strong>.</p>
-        </div>
-        <div class="mech-step">
-          <div class="mech-step-h"><span class="mech-step-n">3</span>Sort all candidates</div>
-          <p>Score the full retrieved pool (e.g., all 100 docs) by <strong>cos(e<sub>prompt</sub>,
-              e<sub>d</sub>)</strong> and sort descending, which also reranks candidates outside the top-<em>N</em>
-            prompt.</p>
-        </div>
-      </div>
-
-      <p class="mech-why"><strong>Where the bottleneck sits.</strong> E2Rank eliminates decoding, so most of the cost is processing the top-<em>N</em> candidate documents in the listwise prompt. Applying <span class="sdm">SDM</span> replaces that repeated document processing with precomputed <em>memory states</em>.</p>
     </div>
   </details>
 
