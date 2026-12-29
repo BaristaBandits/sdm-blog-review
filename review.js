@@ -1,10 +1,11 @@
 // Review layer: inline edits, highlights and comments, kept in this browser's localStorage.
+// If the repo has a sdm-blog-review.json (an exported review), visitors without a review of their own see that one.
 // data-rv="start-end" is the element's innerHTML range in original.html, so exports splice only what changed.
 (function () {
   'use strict';
   var VERSION = document.currentScript.dataset.version;
   var KEY = 'sdm-blog-review:' + VERSION;
-  var blocks = {}, original = {}, comments = [], editing = false, saveTimer;
+  var blocks = {}, original = {}, comments = [], editing = false, shared = null, saveTimer;
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -145,11 +146,15 @@
   var editBtn = el('button', { type: 'button', 'aria-pressed': 'false', text: 'Edit text', onclick: function () { setEditing(!editing); } });
   var sideBtn = el('button', { type: 'button', 'aria-pressed': 'false', onclick: function () { showSide(side.hidden); } });
   var file = el('input', { type: 'file', accept: '.json,application/json', hidden: '', onchange: importFile });
+  var sharedBtn = el('button', { type: 'button', text: 'Load shared review', hidden: '', onclick: function () {
+    if (hasReview() && !confirm('This replaces the comments and edits in this browser with the shared review. Export yours first to keep them. Continue?')) return;
+    showShared(); save();
+  } });
   var bar = el('div', { 'class': 'rvw-ui rvw-bar', role: 'toolbar', 'aria-label': 'Review tools' }, [
     editBtn, sideBtn,
     el('button', { type: 'button', text: 'Download HTML', onclick: exportHtml }),
     el('button', { type: 'button', text: 'Export review', onclick: exportReview }),
-    el('button', { type: 'button', text: 'Import review', onclick: function () { file.click(); } }), file]);
+    el('button', { type: 'button', text: 'Import review', onclick: function () { file.click(); } }), sharedBtn, file]);
   var pop = el('div', { 'class': 'rvw-ui rvw-pop' }, [
     el('button', { type: 'button', text: 'Highlight', onclick: function () { useSelection(false); } }),
     el('button', { type: 'button', text: 'Comment', onclick: function () { useSelection(true); } })]);
@@ -231,6 +236,21 @@
     }).catch(function (e) { alert('Could not import that file: ' + e.message); });
   }
 
+  function hasReview() { return comments.length > 0 || changedIds().length > 0; }
+  function showShared() {
+    restore(shared); render(); showSide(true);
+    status.textContent = 'Showing the shared review. Changes you make are saved in this browser only.';
+  }
+  function loadShared() {
+    fetch('sdm-blog-review.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      if (d.version !== VERSION) { status.textContent = 'The shared review was made from a different version of the post, so it is not shown.'; return; }
+      shared = d;
+      sharedBtn.hidden = false;
+      if (!hasReview()) showShared();
+    }).catch(function () { status.textContent = 'The shared review could not be loaded.'; });
+  }
+
   // ---- start
   document.querySelectorAll('[data-rv]').forEach(function (n) { blocks[n.dataset.rv] = n; original[n.dataset.rv] = n.innerHTML; });
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) restore(saved); } catch (e) { /* unreadable or blocked storage: start fresh */ }
@@ -244,6 +264,7 @@
   });
   [side, bar, pop].forEach(function (n) { document.body.appendChild(n); });
   render();
+  loadShared();
 
   document.addEventListener('selectionchange', function () {
     var s = getSelection();

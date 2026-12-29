@@ -54,8 +54,9 @@ def main():
         # JavaScript string offsets count UTF-16 units
         a, b = (len(src[:i].encode("utf-16-le")) // 2 for i in (start, end))
         out = out[: start - 1] + f' data-rv="{a}-{b}">' + out[start:]
-    out = out.replace("<title>", '<link rel="stylesheet" href="review.css">\n<title>', 1)
-    out += f'\n<script src="review.js" data-version="{version}"></script>\n'
+    js, css = (hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:8] for f in ("review.js", "review.css"))
+    out = out.replace("<title>", f'<link rel="stylesheet" href="review.css?v={css}">\n<title>', 1)
+    out += f'\n<script src="review.js?v={js}" data-version="{version}"></script>\n'
     (HERE / "index.html").write_text(out, encoding="utf8")
     print(version, out.count("data-rv="), "blocks")
 
