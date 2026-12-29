@@ -26,6 +26,12 @@
     var t = document.createElement('template');
     t.innerHTML = html;
     t.content.querySelectorAll('mark.rvw-mark').forEach(unwrap);
+    // Browsers copy the highlight color into a styled span when text is typed over a highlight.
+    t.content.querySelectorAll('span[style*="rgba(255, 205, 50"]').forEach(function (n) {
+      n.style.removeProperty('background-color');
+      if (!n.getAttribute('style')) n.removeAttribute('style');
+      if (!n.attributes.length) unwrap(n);
+    });
     return t.innerHTML;
   }
   // Imported files come from other people: drop anything that could run code.

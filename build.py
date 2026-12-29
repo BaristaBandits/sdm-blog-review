@@ -7,6 +7,7 @@ HERE = Path(__file__).parent
 BLOCKS = {"p", "h1", "h2", "h3", "h4", "li", "figcaption", "td", "th", "div", "summary"}
 SKIP = {"svg", "script", "style", "button", "pre", "title"}
 SKIP_IDS = {"sf-phase"}  # rewritten by the page's own scripts
+SKIP_CLASSES = {"wr-topbar-right"}  # holds the running race clock
 
 
 class Blocks(HTMLParser):
@@ -29,7 +30,7 @@ class Blocks(HTMLParser):
             for b in self.stack:
                 b["leaf"] = False
             end = self.pos() + len(self.get_starttag_text())
-            self.stack.append({"tag": tag, "id": dict(attrs).get("id"), "start": end, "leaf": True, "text": False})
+            self.stack.append({"tag": tag, "id": dict(attrs).get("id"), "class": dict(attrs).get("class"), "start": end, "leaf": True, "text": False})
 
     def handle_endtag(self, tag):
         if tag in SKIP:
@@ -37,7 +38,7 @@ class Blocks(HTMLParser):
         elif tag in BLOCKS and not self.skip:
             b = self.stack.pop()
             assert b["tag"] == tag, (b, tag, self.getpos())
-            if b["leaf"] and b["text"] and b["id"] not in SKIP_IDS:
+            if b["leaf"] and b["text"] and b["id"] not in SKIP_IDS and b["class"] not in SKIP_CLASSES:
                 self.found.append((b["start"], self.pos()))
 
     def handle_data(self, data):
